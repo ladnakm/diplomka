@@ -4,6 +4,12 @@ using UnityEngine.InputSystem;
 
 public class VRBarScaleMode : MonoBehaviour
 {
+    private bool scaledSinceLastReset = false;
+    private float scaleDurationSinceLastReset = 0f;
+    private bool isMiniTutorial = false;
+    private bool hasScaledUp = false;
+    private bool hasScaledDown = false;
+    private System.Action onMiniTutorialFinished;
     public bool allowScaling = false;
 
     // Other scripts check this to pause their own joystick controls while scaling
@@ -64,6 +70,9 @@ public class VRBarScaleMode : MonoBehaviour
         // 2. If Scale Mode is active, read joystick (or Up/Down arrows) to resize bars
         if (!isScalingModeActive || barManager == null) return;
 
+        scaleDurationSinceLastReset += Time.deltaTime;
+        scaledSinceLastReset = true;
+
         float verticalInput = 0f;
         if (leftJoystickInput != null && leftJoystickInput.action != null)
             verticalInput += leftJoystickInput.action.ReadValue<Vector2>().y;
@@ -79,6 +88,12 @@ public class VRBarScaleMode : MonoBehaviour
 
         if (Mathf.Abs(verticalInput) > 0.1f)
         {
+            if (isMiniTutorial)
+            {
+                if (verticalInput > 0.1f) hasScaledUp = true;
+                if (verticalInput < -0.1f) hasScaledDown = true;
+            }
+
             currentMultiplier += verticalInput * scaleSpeed * Time.deltaTime;
             currentMultiplier = Mathf.Clamp(currentMultiplier, minMultiplier, maxMultiplier);
             currentScaleMultiplier = currentMultiplier;
@@ -121,6 +136,12 @@ public class VRBarScaleMode : MonoBehaviour
         {
             SetGreenHalo(false);
             Debug.Log($"[SCALE MODE] OFF - Saved bar height multiplier: {currentMultiplier:F2}x");
+
+            if (isMiniTutorial && hasScaledUp && hasScaledDown)
+            {
+                isMiniTutorial = false;
+                onMiniTutorialFinished?.Invoke();
+            }
         }
     }
 
@@ -173,5 +194,50 @@ public class VRBarScaleMode : MonoBehaviour
                 mat.DisableKeyword("_EMISSION");
             }
         }
+    }
+
+    public void StartMiniTutorial(System.Action onCompleteCallback)
+    {
+        isMiniTutorial = true;
+        hasScaledUp = false;
+        hasScaledDown = false;
+        onMiniTutorialFinished = onCompleteCallback;
+        allowScaling = true;
+    }
+
+    public void ResetScaleToDefault()
+    {
+        isScalingModeActive = false;
+        isMiniTutorial = false;
+        SetGreenHalo(false);
+
+        currentMultiplier = 1.0f;
+        currentScaleMultiplier = 1.0f;
+
+        // Restore semitransparent indicator bars back to their original 1.0x height
+        foreach (var pair in baseIndicatorHeights)
+        {
+            Transform indicator = pair.Key;
+            if (indicator == null) continue;
+
+            Vector3 scale = indicator.localScale;
+            if (scaleIndicatorsOnZ) scale.z = pair.Value;
+            else scale.y = pair.Value;
+            indicator.localScale = scale;
+        }
+
+        // Clear saved data-bar heights so Section 3 snapshots Dataset 3's fresh heights
+        baseHeightsZ.Clear();
+    }
+    
+    public void ConsumeTaskScalingStats(out bool didScale, out float scaleDuration, out float multiplier)
+    {
+        didScale = scaledSinceLastReset;
+        scaleDuration = scaleDurationSinceLastReset;
+        multiplier = currentMultiplier;
+
+        // Reset counters for the next task
+        scaledSinceLastReset = false;
+        scaleDurationSinceLastReset = 0f;
     }
 }

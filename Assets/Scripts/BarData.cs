@@ -13,6 +13,7 @@ public class BarData : MonoBehaviour
     [Header("Raw Data")]
     public float dataset1Value;
     public float dataset2Value;
+    public float dataset3Value;
 
     [Header("Visual Settings")]
     public float minVisualHeight = 20f; 
@@ -31,6 +32,7 @@ public class BarData : MonoBehaviour
 
         if (datasetIndex == 1) rawValue = dataset1Value;
         else if (datasetIndex == 2) rawValue = dataset2Value;
+        else if (datasetIndex == 3) rawValue = dataset3Value;
 
         float normalizedValue = 0f;
         float finalHeight = 0f;

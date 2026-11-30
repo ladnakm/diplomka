@@ -119,6 +119,282 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &1641321
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1641322}
+  - component: {fileID: 1641324}
+  - component: {fileID: 1641323}
+  m_Layer: 5
+  m_Name: Section_Intro_Canvas
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1641322
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1641321}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 571341732}
+  m_Father: {fileID: 593019331}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0.00036621094, y: 39.998596}
+  m_SizeDelta: {x: 100, y: 25}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1641323
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1641321}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: 
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 79459efec17a4d00a321bdcc27bbc385, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4278190080
+  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 3.5
+  m_fontSizeBase: 3.5
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 18
+  m_fontSizeMax: 72
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 256
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 6e72656b
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!222 &1641324
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1641321}
+  m_CullTransparentMesh: 1
+--- !u!1 &8249820
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8249821}
+  - component: {fileID: 8249823}
+  - component: {fileID: 8249822}
+  m_Layer: 5
+  m_Name: Proceed_Prompt_Text
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &8249821
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8249820}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1426747851}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 50}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &8249822
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8249820}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: "Stla\u010Dte A alebo B na pravom ovl\xE1da\u010Di na presun do \u010Fal\u0161ej
+    sekcie \xFAloh"
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 79459efec17a4d00a321bdcc27bbc385, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4278190080
+  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 6
+  m_fontSizeBase: 6
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 18
+  m_fontSizeMax: 72
+  m_fontStyle: 0
+  m_HorizontalAlignment: 1
+  m_VerticalAlignment: 256
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 6e72656b
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!222 &8249823
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8249820}
+  m_CullTransparentMesh: 1
 --- !u!1 &37515513 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -4019557348077337122, guid: 68f9e69c4c3af3f469c1dd13e51f0909, type: 3}
@@ -140,6 +416,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -166,6 +443,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -329,6 +607,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -355,6 +634,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -381,6 +661,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -606,6 +887,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -689,10 +971,10 @@ Canvas:
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
   m_UseReflectionProbes: 0
-  m_AdditionalShaderChannelsFlag: 0
+  m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_TargetDisplay: 0
 --- !u!224 &148488122
 RectTransform:
@@ -873,6 +1155,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -899,6 +1182,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -925,6 +1209,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -1090,19 +1375,19 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 260223252}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0, y: 0.0000000037252894, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0.05}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1896945902}
   - {fileID: 163605473}
-  m_Father: {fileID: 593019331}
+  m_Father: {fileID: 576443639}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 200, y: 200}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &270062131 stripped
 GameObject:
@@ -1125,6 +1410,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -1151,6 +1437,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -1177,6 +1464,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -1203,6 +1491,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -1229,6 +1518,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -1255,6 +1545,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -1353,6 +1644,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -1387,20 +1679,52 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 71bfa18b9db655c4f9a020968b4d572a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VRDistanceTask
+  scaleModeScript: {fileID: 0}
+  rightJoystick: {fileID: -8198699208435500284, guid: c348712bda248c246b8c49b3db54643f, type: 3}
+  rightConfirmButton: {fileID: 5134244229257931194, guid: c348712bda248c246b8c49b3db54643f, type: 3}
+  confirmPromptUI: {fileID: 1317173019}
+  confirmPromptText: {fileID: 1317173021}
   manager: {fileID: 1531610837}
   arrowPrefab: {fileID: 919132149155446097, guid: c51d7a5b18efc8942baa53b5cfab4281, type: 3}
   compareTaskUI: {fileID: 1091322773}
-  sectionManager: {fileID: 0}
-  leftConfirmAction: {fileID: 0}
-  rightConfirmAction: {fileID: 0}
+  sectionManager: {fileID: 1270596632}
   hexColorA: '#f1a340'
   hexColorB: '#998ec3'
   arrowHeightOffset: 850
-  tasks:
-  - barNameA: Zabovresky
-    barNameB: Ponava
-  - barNameA: Kralovo_pole
+  tutorialTasks:
+  - barNameA: Mesto_Brno
+    barNameB: Zabrdovice
+  - barNameA: Sadova
+    barNameB: Malomerice
+  - barNameA: Lisen
+    barNameB: Slatina
+  section1Tasks:
+  - barNameA: Ponava
+    barNameB: Zabovresky
+  - barNameA: Cerna_pole
+    barNameB: Zidenice
+  - barNameA: Turany
+    barNameB: Chrlice
+  - barNameA: Sobesice
     barNameB: Reckovice
+  section2Tasks:
+  - barNameA: Komarov
+    barNameB: Horni_herspice
+  - barNameA: Pisarky
+    barNameB: Stranice
+  - barNameA: Lisen
+    barNameB: Slatina
+  - barNameA: Bystrc
+    barNameB: Kninicky
+  section3Tasks:
+  - barNameA: Husovice
+    barNameB: Zabovresky
+  - barNameA: Prizrenice
+    barNameB: Brnenske_ivanovice
+  - barNameA: Bosonohy
+    barNameB: Jundrov
+  - barNameA: Ivanovice
+    barNameB: Oresin
 --- !u!4 &386913949
 Transform:
   m_ObjectHideFlags: 0
@@ -1437,6 +1761,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -1463,6 +1788,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -1489,6 +1815,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -1515,6 +1842,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -1541,6 +1869,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -2157,6 +2486,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -2273,6 +2603,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -2286,6 +2617,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1319746308, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1767192434, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       propertyPath: m_LocalPosition.y
       value: 0.000010251999
@@ -2312,7 +2647,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1767192439, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       propertyPath: far clip plane
-      value: 10000
+      value: 50000
       objectReference: {fileID: 0}
     - target: {fileID: 153982007679157697, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       propertyPath: m_Enabled
@@ -2370,6 +2705,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2449787133337329437, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5033801203051696737, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       propertyPath: m_Enabled
       value: 0
@@ -2380,7 +2719,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 1670256625, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 576443639}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 202364687, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       insertIndex: -1
@@ -2422,6 +2764,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -2534,6 +2877,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -2560,6 +2904,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -2586,6 +2931,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -2612,16 +2958,262 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
   maxColor: {r: 0, g: 0, b: 0.45, a: 1}
   buildingRenderers: []
+--- !u!1 &571341731
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 571341732}
+  - component: {fileID: 571341734}
+  - component: {fileID: 571341733}
+  m_Layer: 5
+  m_Name: Text_Section_Intro_Canvas
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &571341732
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 571341731}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1641322}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 50}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &571341733
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 571341731}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: 
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 79459efec17a4d00a321bdcc27bbc385, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 5
+  m_fontSizeBase: 5
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 18
+  m_fontSizeMax: 72
+  m_fontStyle: 0
+  m_HorizontalAlignment: 1
+  m_VerticalAlignment: 256
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 6e72656b
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!222 &571341734
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 571341731}
+  m_CullTransparentMesh: 1
 --- !u!4 &573209829 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: f3c84a0f68432014180f4ad8a89be63b, type: 3}
   m_PrefabInstance: {fileID: 1904948365}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &576443638
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 576443639}
+  - component: {fileID: 576443642}
+  - component: {fileID: 576443641}
+  - component: {fileID: 576443640}
+  m_Layer: 5
+  m_Name: Canvas
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &576443639
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 576443638}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0.05}
+  m_LocalScale: {x: 0.004, y: 0.004, z: 0.004}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 904964362}
+  - {fileID: 260223253}
+  - {fileID: 1091322774}
+  - {fileID: 1317173020}
+  m_Father: {fileID: 741267249}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0.03}
+  m_SizeDelta: {x: 400, y: 250}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &576443640
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 576443638}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7951c64acb0fa62458bf30a60089fe2d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.UI.TrackedDeviceGraphicRaycaster
+  m_IgnoreReversedGraphics: 0
+  m_CheckFor2DOcclusion: 0
+  m_CheckFor3DOcclusion: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RaycastTriggerInteraction: 1
+--- !u!114 &576443641
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 576443638}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
+  m_UiScaleMode: 0
+  m_ReferencePixelsPerUnit: 100
+  m_ScaleFactor: 1
+  m_ReferenceResolution: {x: 800, y: 600}
+  m_ScreenMatchMode: 0
+  m_MatchWidthOrHeight: 0
+  m_PhysicalUnit: 3
+  m_FallbackScreenDPI: 96
+  m_DefaultSpriteDPI: 96
+  m_DynamicPixelsPerUnit: 1
+  m_PresetInfoIsWorld: 1
+--- !u!223 &576443642
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 576443638}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 2
+  m_Camera: {fileID: 1642272456}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 0
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 1
+  m_UseReflectionProbes: 0
+  m_AdditionalShaderChannelsFlag: 25
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 0
+  m_TargetDisplay: 0
 --- !u!1 &593019327
 GameObject:
   m_ObjectHideFlags: 0
@@ -2635,7 +3227,7 @@ GameObject:
   - component: {fileID: 593019329}
   - component: {fileID: 593019332}
   m_Layer: 5
-  m_Name: Canvas
+  m_Name: Environment_Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2700,10 +3292,9 @@ RectTransform:
   m_LocalScale: {x: 0.02, y: 0.02, z: 0.02}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 904964362}
-  - {fileID: 260223253}
   - {fileID: 726223360}
-  - {fileID: 1091322774}
+  - {fileID: 1426747851}
+  - {fileID: 1641322}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -2751,6 +3342,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -2777,6 +3369,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -2803,6 +3396,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -2829,6 +3423,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -2893,6 +3488,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -2919,6 +3515,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -2945,6 +3542,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -3540,6 +4138,11 @@ MonoBehaviour:
     m_InputActionReference: {fileID: 0}
     m_ObjectReferenceObject: {fileID: 0}
     m_ManualValue: 0
+--- !u!4 &741267249 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1670256625, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
+  m_PrefabInstance: {fileID: 484952705}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &747725741 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2568634644437611586, guid: 68f9e69c4c3af3f469c1dd13e51f0909, type: 3}
@@ -3561,6 +4164,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -3587,6 +4191,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -3746,6 +4351,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -3772,6 +4378,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -3798,6 +4405,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -3824,6 +4432,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -3850,6 +4459,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -3876,6 +4486,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -3902,6 +4513,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -3930,20 +4542,68 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 904964361}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0, y: 0.0000000037252894, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0.05}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 934967455}
   - {fileID: 2073662394}
-  m_Father: {fileID: 593019331}
+  m_Father: {fileID: 576443639}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 200, y: 200}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &913509076
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 913509078}
+  - component: {fileID: 913509077}
+  m_Layer: 0
+  m_Name: Bar_Distance
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &913509077
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 913509076}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33fb56f98c619224eb43767084aabbbe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BarDistanceSplitter
+  userStartReference: {fileID: 1737677878}
+  grafyParent: {fileID: 573209829}
+  ignoreHeightY: 1
+  exportToCSV: 1
+--- !u!4 &913509078
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 913509076}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -117.87572, y: -0, z: 2164.112}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &931664753
 GameObject:
   m_ObjectHideFlags: 0
@@ -4176,6 +4836,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -4202,6 +4863,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -4360,6 +5022,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -4525,19 +5188,19 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1091322773}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0, y: 0.0000000037252894, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0.05}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 339472127}
   - {fileID: 931664754}
-  m_Father: {fileID: 593019331}
+  m_Father: {fileID: 576443639}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.00036621094, y: -0.0012207031}
-  m_SizeDelta: {x: 100, y: 100}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 200, y: 200}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1127301091 stripped
 GameObject:
@@ -4560,6 +5223,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -4586,6 +5250,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -4612,6 +5277,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -4638,6 +5304,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -4664,6 +5331,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -4690,6 +5358,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -4716,6 +5385,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -4753,9 +5423,9 @@ MonoBehaviour:
   allowScaling: 0
   barManager: {fileID: 1531610837}
   leftSecondaryButton: {fileID: -8007308872815359740, guid: c348712bda248c246b8c49b3db54643f, type: 3}
-  rightSecondaryButton: {fileID: -5259164509710917383, guid: c348712bda248c246b8c49b3db54643f, type: 3}
+  rightSecondaryButton: {fileID: 0}
   leftJoystickInput: {fileID: 6972639530819350904, guid: c348712bda248c246b8c49b3db54643f, type: 3}
-  rightJoystickInput: {fileID: -8198699208435500284, guid: c348712bda248c246b8c49b3db54643f, type: 3}
+  rightJoystickInput: {fileID: 0}
   scaleSpeed: 1
   minMultiplier: 0.25
   maxMultiplier: 3
@@ -4799,6 +5469,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -4931,6 +5602,7 @@ GameObject:
   - component: {fileID: 1270596630}
   - component: {fileID: 1270596631}
   - component: {fileID: 1270596632}
+  - component: {fileID: 1270596633}
   m_Layer: 0
   m_Name: Research_Tasks
   m_TagString: Untagged
@@ -4950,18 +5622,65 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0983234be0813c94fb713695890492b6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VRTaskManager
+  rightJoystick: {fileID: -8198699208435500284, guid: c348712bda248c246b8c49b3db54643f, type: 3}
+  rightConfirmButton: {fileID: 5134244229257931194, guid: c348712bda248c246b8c49b3db54643f, type: 3}
+  confirmPromptUI: {fileID: 1317173019}
+  confirmPromptText: {fileID: 1317173021}
+  scaleModeScript: {fileID: 1237452316}
+  sectionManager: {fileID: 1270596632}
   manager: {fileID: 1531610837}
   arrowPrefab: {fileID: 919132149155446097, guid: c51d7a5b18efc8942baa53b5cfab4281, type: 3}
   compareTaskUI: {fileID: 260223252}
   distanceTaskScript: {fileID: 386913948}
-  leftConfirmAction: {fileID: 3647024771436711911, guid: c348712bda248c246b8c49b3db54643f, type: 3}
-  rightConfirmAction: {fileID: 5134244229257931194, guid: c348712bda248c246b8c49b3db54643f, type: 3}
   hexColorA: '#f1a340'
   hexColorB: '#998ec3'
   arrowHeightOffset: 850
-  tasks:
+  tutorialTasks:
+  - barNameA: Stare_brno
+    barNameB: Stranice
+  - barNameA: Veveri
+    barNameB: Cerna_pole
+  - barNameA: Komarov
+    barNameB: Brnenske_ivanovice
+  section1Tasks:
   - barNameA: Mesto_Brno
+    barNameB: Zabrdovice
+  - barNameA: Bohunice
+    barNameB: Cernovice
+  - barNameA: Styrice
+    barNameB: Bosonohy
+  - barNameA: Husovice
+    barNameB: Sobesice
+  - barNameA: Obrany
+    barNameB: Slatina
+  - barNameA: Stary_liskovec
+    barNameB: Chrlice
+  section2Tasks:
+  - barNameA: Ponava
+    barNameB: Mesto_Brno
+  - barNameA: Dolni_herspice
+    barNameB: Bohunice
+  - barNameA: Trnita
+    barNameB: Malomerice
+  - barNameA: Stare_brno
+    barNameB: Komin
+  - barNameA: Reckovice
+    barNameB: Obrany
+  - barNameA: Lisen
+    barNameB: Dvorska
+  section3Tasks:
+  - barNameA: Stranice
     barNameB: Veveri
+  - barNameA: Horni_herspice
+    barNameB: Zidenice
+  - barNameA: Zabrdovice
+    barNameB: Sadova
+  - barNameA: Trnita
+    barNameB: Turany
+  - barNameA: Bystrc
+    barNameB: Mokra_hora
+  - barNameA: Kninicky
+    barNameB: Zebetin
 --- !u!4 &1270596629
 Transform:
   m_ObjectHideFlags: 0
@@ -5040,11 +5759,55 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bdc0cf188c457ed4b9b0bcda6f84cac7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VRStudySectionManager
+  scaleTutorialCanvas: {fileID: 1426747850}
+  proceedToSection3Prompt: {fileID: 8249820}
+  sectionIntroCanvas: {fileID: 1641321}
+  sectionIntroText: {fileID: 571341733}
+  tutorialIntroText: "Vitajte v tutori\xE1li, kde si vysk\xFA\u0161ate ovl\xE1danie
+    a jednotliv\xE9 zadania, ktor\xE9 sa v \u010Fal\u0161\xEDch sekci\xE1ch bud\xFA
+    testova\u0165.\n\nStla\u010Dte A na pravom ovl\xE1da\u010Di pre pokra\u010Dovanie"
+  section1IntroText: "Sekcia 1 - Z\xE1klad\nTeraz za\u010D\xEDna testovanie so zadaniami,
+    ktor\xE9 boli aj v tutori\xE1li\n\nStla\u010Dte A na pravom ovl\xE1da\u010Di
+    pre pokra\u010Dovanie"
+  section2IntroText: "Sekcia 2 - Vizu\xE1lna pom\xF4cka\nV tejto sekcii sa zmenil
+    vizu\xE1l ale zadania s\xFA rovnak\xE9\n\nStla\u010Dte A na pravom ovl\xE1da\u010Di
+    pre pokra\u010Dovanie"
+  section3IntroText: "Sekcia 3 - \u0160k\xE1lovanie\nV tejto sekcii je teraz dostupn\xE1
+    mo\u017Enos\u0165 \u0161k\xE1lova\u0165 grafy, samotn\xE9 zadania s\xFA v\u0161ak
+    rovnak\xE9\n\nStla\u010Dte A na pravom ovl\xE1da\u010Di pre pokra\u010Dovanie"
+  tutorialTask1Text: "Zadanie 1 - Odhad hodnoty grafu\nPosu\u0148te joystick nahor
+    alebo nadol aby sa zmenila odhadovan\xE1 perecntu\xE1lna hodnota. Na potvrdenie
+    v\xFDberu je potrebn\xE9 stla\u010Di\u0165 A / B.\n\nStla\u010Dte A na pravom
+    ovl\xE1da\u010Di pre pokra\u010Dovanie"
+  tutorialTask2Text: "Zadanie 2 - Porovnanie hodn\xF4t 2 grafov\nPosu\u0148te joystick
+    doprava alebo do\u013Eava pre v\xFDber grafu, ktor\xFD m\xE1 z dvojice vy\u0161\u0161iu
+    hodnotu. Na potvrdenie v\xFDberu je potrebn\xE9 stla\u010Di\u0165 A / B.\n\nStla\u010Dte
+    A na pravom ovl\xE1da\u010Di pre pokra\u010Dovanie"
+  tutorialTask3Text: "Zadanie 3 - Porovnanie vzdialenost\xED 2 grafov\nPosu\u0148te
+    joystick doprava alebo do\u013Eava pre v\xFDber grafu, ktor\xFD je z dvojice
+    bli\u017E\u0161ie k v\xE1m. Na potvrdenie v\xFDberu je potrebn\xE9 stla\u010Di\u0165
+    A / B.\n\nStla\u010Dte A na pravom ovl\xE1da\u010Di pre pokra\u010Dovanie"
+  leftConfirmButton: {fileID: 0}
+  rightConfirmButton: {fileID: 5134244229257931194, guid: c348712bda248c246b8c49b3db54643f, type: 3}
   barManager: {fileID: 1531610837}
   scaleModeScript: {fileID: 1237452316}
   guessTaskScript: {fileID: 1277605872}
   neutralGreyColor: {r: 0.6, g: 0.6, b: 0.6, a: 1}
   currentSection: 1
+--- !u!114 &1270596633
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1270596627}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce183647b55cb3c4eb0a5073b5cbb5de, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VRStudyLogger
+  assetsSubfolder: Results
+  participantID: 
 --- !u!1 &1277605869
 GameObject:
   m_ObjectHideFlags: 0
@@ -5089,20 +5852,43 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b4ccd9a93b7513849b0570e8946ee560, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VRValueGuessTask
+  scaleModeScript: {fileID: 0}
+  sectionManager: {fileID: 1270596632}
+  confirmPromptUI: {fileID: 1317173019}
   manager: {fileID: 1531610837}
   arrowPrefab: {fileID: 919132149155446097, guid: c51d7a5b18efc8942baa53b5cfab4281, type: 3}
   comparisonTaskScript: {fileID: 1270596628}
   guessValueText: {fileID: 1594324451}
   guessTaskUI: {fileID: 904964361}
-  leftJoystickInput: {fileID: 6972639530819350904, guid: c348712bda248c246b8c49b3db54643f, type: 3}
   rightJoystickInput: {fileID: -8198699208435500284, guid: c348712bda248c246b8c49b3db54643f, type: 3}
   changeSpeed: 30
-  leftConfirmAction: {fileID: 3647024771436711911, guid: c348712bda248c246b8c49b3db54643f, type: 3}
   rightConfirmAction: {fileID: 5134244229257931194, guid: c348712bda248c246b8c49b3db54643f, type: 3}
   arrowHeightOffset: 850
-  districtsToGuess:
+  tutorialDistricts:
+  - Mesto_Brno
   - Veveri
+  - Bosonohy
+  section1Districts:
+  - Kralovo_pole
+  - Pisarky
+  - Horni_herspice
+  - Chrlice
   - Komin
+  - Obrany
+  section2Districts:
+  - Zabovresky
+  - Zidenice
+  - Styrice
+  - Zebetin
+  - Medlanky
+  - Turany
+  section3Districts:
+  - Cernovice
+  - Ponava
+  - Trnita
+  - Reckovice
+  - Lisen
+  - Ivanovice
 --- !u!1 &1301171264 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6019304729743062423, guid: f3c84a0f68432014180f4ad8a89be63b, type: 3}
@@ -5124,6 +5910,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -5150,6 +5937,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -5979,6 +6767,143 @@ PrefabInstance:
       addedObject: {fileID: 476686867}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f3c84a0f68432014180f4ad8a89be63b, type: 3}
+--- !u!1 &1317173019
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1317173020}
+  - component: {fileID: 1317173022}
+  - component: {fileID: 1317173021}
+  m_Layer: 5
+  m_Name: Confirm_Prompt_Text
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!224 &1317173020
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1317173019}
+  m_LocalRotation: {x: -0, y: 0.0000000037252894, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: -0.05}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 576443639}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: -75}
+  m_SizeDelta: {x: 200, y: 200}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1317173021
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1317173019}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: 
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 79459efec17a4d00a321bdcc27bbc385, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4278190080
+  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 5
+  m_fontSizeBase: 5
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 18
+  m_fontSizeMax: 72
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 256
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 6e72656b
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!222 &1317173022
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1317173019}
+  m_CullTransparentMesh: 1
 --- !u!1 &1324128767 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -1425472588632924713, guid: 68f9e69c4c3af3f469c1dd13e51f0909, type: 3}
@@ -6000,6 +6925,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -6026,6 +6952,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -7121,6 +8048,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -7147,11 +8075,153 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
   maxColor: {r: 0, g: 0, b: 0.45, a: 1}
   buildingRenderers: []
+--- !u!1 &1426747850
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1426747851}
+  - component: {fileID: 1426747853}
+  - component: {fileID: 1426747852}
+  m_Layer: 5
+  m_Name: Scale_Tutorial_Canvas
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1426747851
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1426747850}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 8249821}
+  m_Father: {fileID: 593019331}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0.00036621094, y: 39.998596}
+  m_SizeDelta: {x: 100, y: 25}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1426747852
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1426747850}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: "Pomocou \u013Eav\xE9ho ovl\xE1da\u010Da stla\u010Dte tla\u010Didlo X alebo
+    Y, grafy sa zv\xFDraznia, \u010D\xEDm sa zpane mo\u017Enos\u0165 \u0161k\xE1lovania.\nZatla\u010Den\xEDm
+    joysticku nahor alebo nadol sa grafy zv\xE4\u010D\u0161ia alebo zmen\u0161ia.\nOp\xE4tovn\xFDm
+    stla\u010Den\xEDm X alebo Y sa \u0161k\xE1lovanie vypne."
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 79459efec17a4d00a321bdcc27bbc385, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4278190080
+  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 3.5
+  m_fontSizeBase: 3.5
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 18
+  m_fontSizeMax: 72
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 256
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 6e72656b
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!222 &1426747853
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1426747850}
+  m_CullTransparentMesh: 1
 --- !u!1 &1456661454 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6924679489775093220, guid: 68f9e69c4c3af3f469c1dd13e51f0909, type: 3}
@@ -7173,6 +8243,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -7199,6 +8270,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -7225,6 +8297,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -7328,6 +8401,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -7601,6 +8675,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -7637,10 +8712,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CSVBarManager
   csvFile: {fileID: 4900000, guid: e4b6fb04072e03245ab0161cdec3e3f0, type: 3}
   grafy: {fileID: 919132149155446097, guid: f3c84a0f68432014180f4ad8a89be63b, type: 3}
-  dataset1Column: 9
-  dataset2Column: 10
+  dataset1Column: 7
+  dataset2Column: 11
+  dataset3Column: 12
   isDataset1Percentage: 1
   isDataset2Percentage: 1
+  isDataset3Percentage: 1
   legendColorBar: {fileID: 2012681894}
   minValueText: {fileID: 255585806}
   maxValueText: {fileID: 104899307}
@@ -7683,6 +8760,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -7709,6 +8787,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -7735,6 +8814,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -7761,6 +8841,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -7924,6 +9005,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -8087,6 +9169,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -8113,6 +9196,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -8139,6 +9223,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -8165,6 +9250,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -8191,6 +9277,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -8217,6 +9304,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -8243,11 +9331,17 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
   maxColor: {r: 0, g: 0, b: 0.45, a: 1}
   buildingRenderers: []
+--- !u!4 &1737677878 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1717954561962503726, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
+  m_PrefabInstance: {fileID: 484952705}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1745917781 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2247461596087030536, guid: f3c84a0f68432014180f4ad8a89be63b, type: 3}
@@ -8269,6 +9363,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -8295,6 +9390,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -8321,6 +9417,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -8347,6 +9444,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -8373,6 +9471,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -8399,6 +9498,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -8425,6 +9525,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -8456,6 +9557,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -9087,6 +10189,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -9113,6 +10216,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -9139,6 +10243,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -9165,6 +10270,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -9395,6 +10501,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -9560,6 +10667,7 @@ MonoBehaviour:
   categoryName: 
   dataset1Value: 0
   dataset2Value: 0
+  dataset3Value: 0
   minVisualHeight: 20
   maxVisualHeight: 150
   minColor: {r: 0.65, g: 0.83, b: 1, a: 1}
@@ -9584,3 +10692,4 @@ SceneRoots:
   - {fileID: 386913949}
   - {fileID: 148488122}
   - {fileID: 1237452317}
+  - {fileID: 913509078}

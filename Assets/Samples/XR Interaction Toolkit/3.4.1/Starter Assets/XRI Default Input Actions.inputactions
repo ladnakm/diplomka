@@ -895,7 +895,7 @@
                 {
                     "name": "",
                     "id": "9f19a68a-14ac-46ad-a980-32ad83f948bd",
-                    "path": "<XRController>{LeftHand}/secondaryButton",
+                    "path": "<XRController>{LeftHand}/primaryButton",
                     "interactions": "",
                     "processors": "",
                     "groups": "",

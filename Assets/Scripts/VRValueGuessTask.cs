@@ -5,6 +5,16 @@ using System.Collections.Generic;
 
 public class VRValueGuessTask : MonoBehaviour
 {
+    private int ignoreInputFrame = -1;
+    public VRBarScaleMode scaleModeScript;
+    private float taskStartTime;
+    public VRStudySectionManager sectionManager;
+
+    [Header("Double Confirmation UI")]
+    public GameObject confirmPromptUI; // Canvas text: "Press A again to confirm"
+    private bool isWaitingForConfirm = false;
+    private bool isTaskActive = false;
+
     [Header("System Connections")]
     public CSVBarManager manager;
     public GameObject arrowPrefab;
@@ -15,17 +25,25 @@ public class VRValueGuessTask : MonoBehaviour
     public GameObject guessTaskUI; 
 
     [Header("VR Input - Movement")]
-    public InputActionReference leftJoystickInput; 
+
     public InputActionReference rightJoystickInput; 
     public float changeSpeed = 30f; 
 
-    [Header("VR Input - Confirm (X / A)")]
-    public InputActionReference leftConfirmAction; 
+    [Header("VR Input - Confirm (A)")]
+
     public InputActionReference rightConfirmAction; 
 
     [Header("Task List")]
     public float arrowHeightOffset = 160f;
-    public List<string> districtsToGuess = new List<string>();
+
+    [Header("Task Lists Per Section")]
+    public List<string> tutorialDistricts = new List<string>();
+    public List<string> section1Districts = new List<string>();
+    public List<string> section2Districts = new List<string>();
+    public List<string> section3Districts = new List<string>();
+
+    private List<string> districtsToGuess = new List<string>();
+    private int activeSection = 1;
     
     private int currentTaskIndex = 0;
     private float currentGuess = 50f; 
@@ -34,9 +52,7 @@ public class VRValueGuessTask : MonoBehaviour
 
     void OnEnable()
     {
-        if (leftJoystickInput != null && leftJoystickInput.action != null) leftJoystickInput.action.Enable();
         if (rightJoystickInput != null && rightJoystickInput.action != null) rightJoystickInput.action.Enable();
-        if (leftConfirmAction != null && leftConfirmAction.action != null) leftConfirmAction.action.Enable();
         if (rightConfirmAction != null && rightConfirmAction.action != null) rightConfirmAction.action.Enable();
     }
 
@@ -46,49 +62,68 @@ public class VRValueGuessTask : MonoBehaviour
         if (ColorUtility.TryParseHtmlString("#e6c229", out Color guessColor))
             activeArrow.GetComponentInChildren<Renderer>().material.color = guessColor;
 
+        activeArrow.SetActive(false);
     }
 
     void Update()
     {
-        if (VRBarScaleMode.isScalingModeActive)
+        if (!isTaskActive || VRBarScaleMode.isScalingModeActive || Time.frameCount == ignoreInputFrame) return;
+        if (rightJoystickInput == null || rightJoystickInput.action == null || rightConfirmAction == null || rightConfirmAction.action == null) return;
+
+        // 1. Right Joystick Up/Down to adjust guess
+        float verticalInput = rightJoystickInput.action.ReadValue<Vector2>().y;
+        if (Mathf.Abs(verticalInput) > 0.1f)
         {
-            UpdateArrowPosition();
-            return;
-        }
+            if (isWaitingForConfirm)
+            {
+                isWaitingForConfirm = false;
+                if (confirmPromptUI != null) confirmPromptUI.SetActive(false);
+            }
 
-        if (currentTaskIndex >= districtsToGuess.Count) return;
-
-        Vector2 stickValue = Vector2.zero;
-        if (leftJoystickInput != null && leftJoystickInput.action != null) stickValue += leftJoystickInput.action.ReadValue<Vector2>();
-        if (rightJoystickInput != null && rightJoystickInput.action != null) stickValue += rightJoystickInput.action.ReadValue<Vector2>();
-
-        if (Mathf.Abs(stickValue.y) > 0.1f)
-        {
-            currentGuess += stickValue.y * changeSpeed * Time.deltaTime;
-            currentGuess = Mathf.Clamp(currentGuess, 0f, 100f); 
+            currentGuess += verticalInput * changeSpeed * Time.deltaTime;
+            currentGuess = Mathf.Clamp(currentGuess, 0f, 100f);
             UpdateUI();
         }
 
-        // Check for Confirmation (Keyboard Enter OR VR X/A Buttons)
-        bool confirmPressed = false;
-        if (Keyboard.current != null && Keyboard.current.enterKey.wasPressedThisFrame) confirmPressed = true;
-        if (leftConfirmAction != null && leftConfirmAction.action != null && leftConfirmAction.action.WasPressedThisFrame()) confirmPressed = true;
-        if (rightConfirmAction != null && rightConfirmAction.action != null && rightConfirmAction.action.WasPressedThisFrame()) confirmPressed = true;
-
-        if (confirmPressed) ConfirmGuess();
+        // 2. Right Primary (A) Double Confirmation
+        if (rightConfirmAction.action.WasPressedThisFrame())
+        {
+            if (!isWaitingForConfirm)
+            {
+                isWaitingForConfirm = true;
+                if (confirmPromptUI != null) confirmPromptUI.SetActive(true);
+            }
+            else
+            {
+                isWaitingForConfirm = false;
+                if (confirmPromptUI != null) confirmPromptUI.SetActive(false);
+                ConfirmGuess();
+            }
+        }
     }
 
     public void ShowCurrentTask()
     {
+        isWaitingForConfirm = false;
+        if (confirmPromptUI != null) confirmPromptUI.SetActive(false);
+
         if (currentTaskIndex >= districtsToGuess.Count)
         {
-            activeArrow.SetActive(false);
+            isTaskActive = false;
+            if (activeArrow != null) activeArrow.SetActive(false);
             if (guessTaskUI != null) guessTaskUI.SetActive(false);
-            if (comparisonTaskScript != null) comparisonTaskScript.StartComparisonTasks();
+
+            if (comparisonTaskScript != null)
+            {
+                if (sectionManager != null)
+                    sectionManager.ShowTutorialTaskIntro(2, () => comparisonTaskScript.StartComparisonTasks(activeSection));
+                else
+                    comparisonTaskScript.StartComparisonTasks(activeSection);
+            }
             return;
         }
 
-        currentGuess = 50f; 
+        currentGuess = 50f;
         UpdateUI();
         if (guessTaskUI != null) guessTaskUI.SetActive(true);
 
@@ -100,6 +135,70 @@ public class VRValueGuessTask : MonoBehaviour
             activeArrow.SetActive(true);
             UpdateArrowPosition();
         }
+
+        taskStartTime = Time.time;
+    }
+
+    public void ConfirmGuess()
+    {
+        if (currentTaskIndex >= districtsToGuess.Count || currentTargetBar == null) return;
+
+        Debug.Log($"[RESULT] Bar: {districtsToGuess[currentTaskIndex]} | User Guessed: {Mathf.RoundToInt(currentGuess)} %");
+
+        // Log BEFORE advancing to the next task
+        float duration = Time.time - taskStartTime;
+        float signedError = currentGuess - currentTargetBar.currentValue;
+        float absError = Mathf.Abs(signedError);
+
+        bool didScale = false;
+        float scaleDuration = 0f;
+        float multiplier = 1f;
+        if (scaleModeScript != null)
+            scaleModeScript.ConsumeTaskScalingStats(out didScale, out scaleDuration, out multiplier);
+
+        if (VRStudyLogger.Instance != null)
+        {
+            string secName = (activeSection == 0) ? "Tutorial" : $"Section_{activeSection}";
+            VRStudyLogger.Instance.LogTask(
+                secName,
+                activeSection == 0,
+                "ValueGuess",
+                currentTaskIndex + 1,
+                currentTargetBar.gameObject.name,
+                duration,
+                "N/A",
+                signedError.ToString("F2", System.Globalization.CultureInfo.InvariantCulture),
+                absError.ToString("F2", System.Globalization.CultureInfo.InvariantCulture),
+                didScale,
+                scaleDuration,
+                multiplier
+            );
+        }
+
+        // Now advance to the next task
+        currentTaskIndex++;
+        ShowCurrentTask();
+    }
+
+    public void StartGuessTasks(int sectionNumber)
+    {
+        activeSection = sectionNumber;
+        if (sectionNumber == 0) districtsToGuess = tutorialDistricts;
+        else if (sectionNumber == 1) districtsToGuess = section1Districts;
+        else if (sectionNumber == 2) districtsToGuess = section2Districts;
+        else districtsToGuess = section3Districts;
+
+        if (activeArrow == null)
+        {
+            activeArrow = Instantiate(arrowPrefab);
+            if (ColorUtility.TryParseHtmlString("#e6c229", out Color guessColor))
+                activeArrow.GetComponentInChildren<Renderer>().material.color = guessColor;
+        }
+
+        isTaskActive = true;
+        ignoreInputFrame = Time.frameCount;
+        currentTaskIndex = 0;
+        ShowCurrentTask();
     }
 
     private void UpdateUI()
@@ -107,14 +206,6 @@ public class VRValueGuessTask : MonoBehaviour
         if (guessValueText != null) guessValueText.text = Mathf.RoundToInt(currentGuess).ToString() + " %";
     }
 
-    // Kept public so your Canvas button can still click it!
-    public void ConfirmGuess()
-    {
-        if (currentTaskIndex >= districtsToGuess.Count) return;
-        Debug.Log($"[RESULT] Bar: {districtsToGuess[currentTaskIndex]} | User Guessed: {Mathf.RoundToInt(currentGuess)} %");
-        currentTaskIndex++;
-        ShowCurrentTask();
-    }
 
     private void UpdateArrowPosition()
     {
@@ -123,18 +214,5 @@ public class VRValueGuessTask : MonoBehaviour
             float adjustedHeight = arrowHeightOffset * VRBarScaleMode.currentScaleMultiplier;
             activeArrow.transform.position = currentTargetBar.transform.position + (Vector3.up * adjustedHeight);
         }
-    }
-
-    public void StartGuessTasks()
-    {
-        if (activeArrow == null)
-        {
-            activeArrow = Instantiate(arrowPrefab);
-            if (ColorUtility.TryParseHtmlString("#e6c229", out Color guessColor))
-                activeArrow.GetComponentInChildren<Renderer>().material.color = guessColor;
-        }
-
-        currentTaskIndex = 0;
-        ShowCurrentTask();
     }
 }

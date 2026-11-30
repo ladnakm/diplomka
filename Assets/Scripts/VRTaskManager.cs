@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 using UnityEngine.InputSystem;
+using TMPro;
 
 [System.Serializable]
 public class ResearchTask
@@ -11,15 +12,30 @@ public class ResearchTask
 
 public class VRTaskManager : MonoBehaviour
 {
+    [Header("Right Controller Input")]
+    public InputActionReference rightJoystick;      // Vector2 (Thumbstick)
+    public InputActionReference rightConfirmButton; // Right Primary (A)
+
+    [Header("Double Confirmation UI")]
+    public GameObject confirmPromptUI;              // Panel/Text asking to press A again
+    public TextMeshProUGUI confirmPromptText;       // Shows which color is selected
+
+    private string selectedColor = "";
+    private bool isWaitingForConfirm = false;
+    private bool isTaskActive = false;
+
+
+
+    public VRBarScaleMode scaleModeScript;
+    private float taskStartTime;
+
+    public VRStudySectionManager sectionManager;
+
     [Header("Connections")]
     public CSVBarManager manager;
     public GameObject arrowPrefab;
     public GameObject compareTaskUI; 
     public VRDistanceTask distanceTaskScript;
-
-    [Header("VR Input - Confirm (X / A)")]
-    public InputActionReference leftConfirmAction; 
-    public InputActionReference rightConfirmAction; 
 
     [Header("Colors")]
     public string hexColorA = "#f1a340"; 
@@ -27,7 +43,15 @@ public class VRTaskManager : MonoBehaviour
 
     [Header("Task List")]
     public float arrowHeightOffset = 160f;
-    public List<ResearchTask> tasks = new List<ResearchTask>();
+
+    [Header("Task Lists Per Section")]
+    public List<ResearchTask> tutorialTasks = new List<ResearchTask>();
+    public List<ResearchTask> section1Tasks = new List<ResearchTask>();
+    public List<ResearchTask> section2Tasks = new List<ResearchTask>();
+    public List<ResearchTask> section3Tasks = new List<ResearchTask>();
+
+    private List<ResearchTask> tasks = new List<ResearchTask>();
+    private int activeSection = 1;
     
     private int currentTaskIndex = 0;
     private GameObject arrowA;
@@ -38,12 +62,19 @@ public class VRTaskManager : MonoBehaviour
 
     void OnEnable()
     {
-        if (leftConfirmAction != null && leftConfirmAction.action != null) leftConfirmAction.action.Enable();
-        if (rightConfirmAction != null && rightConfirmAction.action != null) rightConfirmAction.action.Enable();
+        if (rightJoystick != null && rightJoystick.action != null) rightJoystick.action.Enable();
+        if (rightConfirmButton != null && rightConfirmButton.action != null) rightConfirmButton.action.Enable();
     }
 
-    public void StartComparisonTasks()
+    public void StartComparisonTasks(int sectionNumber)
     {
+        activeSection = sectionNumber;
+        if (sectionNumber == 0) tasks = tutorialTasks;
+        else if (sectionNumber == 1) tasks = section1Tasks;
+        else if (sectionNumber == 2) tasks = section2Tasks;
+        else tasks = section3Tasks;
+
+        
         if (arrowA == null)
         {
             arrowA = Instantiate(arrowPrefab);
@@ -60,6 +91,8 @@ public class VRTaskManager : MonoBehaviour
         arrowA.SetActive(true);
         arrowB.SetActive(true);
 
+        activeSection = sectionNumber;
+        isTaskActive = true;
         currentTaskIndex = 0;
         ShowCurrentTask();
     }
@@ -68,12 +101,18 @@ public class VRTaskManager : MonoBehaviour
     {
         pendingSelection = ""; // Reset selection for the new task
 
+        selectedColor = "";
+        isWaitingForConfirm = false;
+        if (confirmPromptUI != null) confirmPromptUI.SetActive(false);
+
         if (currentTaskIndex >= tasks.Count)
         {
+            isTaskActive = false;
             if (arrowA != null) arrowA.SetActive(false);
             if (arrowB != null) arrowB.SetActive(false);
             if (compareTaskUI != null) compareTaskUI.SetActive(false);
-            if (distanceTaskScript != null) distanceTaskScript.StartDistanceTasks();
+
+            if (sectionManager != null) sectionManager.OnSectionComplete();
             return;
         }
 
@@ -87,35 +126,46 @@ public class VRTaskManager : MonoBehaviour
         {
             UpdateArrowPositions();
         }
+        taskStartTime = Time.time;
     }
 
     void Update()
     {
-        if (VRBarScaleMode.isScalingModeActive)
+        if (!isTaskActive || VRBarScaleMode.isScalingModeActive) return;
+        if (rightJoystick == null || rightJoystick.action == null || rightConfirmButton == null || rightConfirmButton.action == null) return;
+
+        // 1. Right Joystick Left / Right to pick a color
+        float horizontal = rightJoystick.action.ReadValue<Vector2>().x;
+
+        if (horizontal < -0.5f && selectedColor != "Orange")
         {
-            UpdateArrowPositions();
-            return;
+            selectedColor = "Orange";
+            isWaitingForConfirm = false;
+            if (confirmPromptUI != null) confirmPromptUI.SetActive(true);
+            if (confirmPromptText != null) confirmPromptText.text = "Vybraná: Oranžová\nStlačte A na potvrdenie";
+        }
+        else if (horizontal > 0.5f && selectedColor != "Purple")
+        {
+            selectedColor = "Purple";
+            isWaitingForConfirm = false;
+            if (confirmPromptUI != null) confirmPromptUI.SetActive(true);
+            if (confirmPromptText != null) confirmPromptText.text = "Vybraná: Fialová\nStlačte A na potvrdenie";
         }
 
-        if (compareTaskUI != null && compareTaskUI.activeInHierarchy)
+        // 2. Right Primary (A) Double Confirmation (only works after a color is chosen)
+        if (!string.IsNullOrEmpty(selectedColor) && rightConfirmButton.action.WasPressedThisFrame())
         {
-            // 1. Arrow Keys to Select
-            if (Keyboard.current != null)
+            if (!isWaitingForConfirm)
             {
-                if (Keyboard.current.leftArrowKey.wasPressedThisFrame) SelectOrange();
-                else if (Keyboard.current.rightArrowKey.wasPressedThisFrame) SelectPurple();
+                isWaitingForConfirm = true;
+                if (confirmPromptText != null)
+                    confirmPromptText.text = $"Confirm {selectedColor}?\nPress A again";
             }
-
-            // 2. Listen for Confirmation (Enter or A/X)
-            bool confirmPressed = false;
-            if (Keyboard.current != null && Keyboard.current.enterKey.wasPressedThisFrame) confirmPressed = true;
-            if (leftConfirmAction != null && leftConfirmAction.action != null && leftConfirmAction.action.WasPressedThisFrame()) confirmPressed = true;
-            if (rightConfirmAction != null && rightConfirmAction.action != null && rightConfirmAction.action.WasPressedThisFrame()) confirmPressed = true;
-
-            // 3. If confirm is pressed AND a button was selected, proceed
-            if (confirmPressed && !string.IsNullOrEmpty(pendingSelection))
+            else
             {
-                LogAndNext(pendingSelection);
+                isWaitingForConfirm = false;
+                if (confirmPromptUI != null) confirmPromptUI.SetActive(false);
+                LogAndNext(selectedColor);
             }
         }
     }
@@ -135,7 +185,45 @@ public class VRTaskManager : MonoBehaviour
     private void LogAndNext(string selectedColor)
     {
         if (currentTaskIndex >= tasks.Count) return;
-        Debug.Log($"[RESULT - VALUE] Pair: {tasks[currentTaskIndex].barNameA} vs {tasks[currentTaskIndex].barNameB} | User chose: {selectedColor}");
+
+        float valA = currentBarA.currentValue;
+        float valB = currentBarB.currentValue;
+
+        // Make sure "Orange" / "Purple" match the exact strings your buttons pass into LogAndNext
+        string tallerColor = (valA >= valB) ? "Orange" : "Purple";
+        bool isCorrect = (selectedColor == tallerColor);
+        string grade = isCorrect ? "CORRECT" : "INCORRECT";
+
+        Debug.Log($"[RESULT - COMPARISON] Pair: {currentBarA.gameObject.name} vs {currentBarB.gameObject.name} | User chose: {selectedColor} | Grade: {grade} | Values -> A: {valA:F1}, B: {valB:F1}");
+
+        // Log BEFORE advancing to the next task
+        float duration = Time.time - taskStartTime;
+        bool didScale = false;
+        float scaleDuration = 0f;
+        float multiplier = 1f;
+        if (scaleModeScript != null)
+            scaleModeScript.ConsumeTaskScalingStats(out didScale, out scaleDuration, out multiplier);
+
+        if (VRStudyLogger.Instance != null)
+        {
+            string secName = (activeSection == 0) ? "Tutorial" : $"Section_{activeSection}";
+            VRStudyLogger.Instance.LogTask(
+                secName,
+                activeSection == 0,
+                "BarComparison",
+                currentTaskIndex + 1,
+                $"{currentBarA.gameObject.name}_vs_{currentBarB.gameObject.name}",
+                duration,
+                isCorrect ? "True" : "False",
+                "N/A",
+                "N/A",
+                didScale,
+                scaleDuration,
+                multiplier
+            );
+        }
+
+        // Now advance to the next task
         currentTaskIndex++;
         ShowCurrentTask();
     }

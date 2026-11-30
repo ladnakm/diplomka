@@ -13,10 +13,12 @@ public class CSVBarManager : MonoBehaviour
     public GameObject grafy;
 
     [Header("Dataset Rules (Remember: Column 1 is 0)")]
-    public int dataset1Column = 9;  // 10th attribute in CSV
-    public int dataset2Column = 10; // 11th attribute in CSV
+    public int dataset1Column = 9;
+    public int dataset2Column = 10;
+    public int dataset3Column = 11;
     public bool isDataset1Percentage = false;
-    public bool isDataset2Percentage = true; 
+    public bool isDataset2Percentage = true;
+    public bool isDataset3Percentage = true;
 
     [Header("UI Legend")]
     public RawImage legendColorBar;
@@ -77,21 +79,21 @@ public class CSVBarManager : MonoBehaviour
         float minVal = float.MaxValue;
         float maxVal = float.MinValue;
 
-        bool isPercentage = (datasetIndex == 1) ? isDataset1Percentage : isDataset2Percentage;
+        bool isPercentage = (datasetIndex == 1) ? isDataset1Percentage :
+                            (datasetIndex == 2) ? isDataset2Percentage : isDataset3Percentage;
+
+        int highestColumnNeeded = Mathf.Max(dataset1Column, Mathf.Max(dataset2Column, dataset3Column));
 
         for (int i = 1; i < lines.Length; i++)
         {
             string[] values = lines[i].Split(';');
-            
-            // Safety check: ensure the line is long enough to contain your target columns
-            int highestColumnNeeded = Mathf.Max(dataset1Column, dataset2Column);
-            if (values.Length <= highestColumnNeeded) continue; 
+            if (values.Length <= highestColumnNeeded) continue;
 
             string searchName = values[0].Trim().Replace("\uFEFF", "");
-            
-            // Read the exact columns you specified in the Inspector
+
             if (!float.TryParse(values[dataset1Column].Trim().Replace(',', '.'), System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, out float val1)) continue;
             if (!float.TryParse(values[dataset2Column].Trim().Replace(',', '.'), System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, out float val2)) continue;
+            if (!float.TryParse(values[dataset3Column].Trim().Replace(',', '.'), System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, out float val3)) continue;
 
             BarData bar = allBars.Find(b => b.gameObject.name.Trim().Equals(searchName, StringComparison.OrdinalIgnoreCase));
 
@@ -99,8 +101,9 @@ public class CSVBarManager : MonoBehaviour
             {
                 bar.dataset1Value = val1;
                 bar.dataset2Value = val2;
+                bar.dataset3Value = val3;
 
-                float activeVal = (datasetIndex == 1) ? val1 : val2;
+                float activeVal = (datasetIndex == 1) ? val1 : (datasetIndex == 2) ? val2 : val3;
                 if (activeVal < minVal) minVal = activeVal;
                 if (activeVal > maxVal) maxVal = activeVal;
             }
@@ -112,19 +115,15 @@ public class CSVBarManager : MonoBehaviour
             maxVal = 100f;
         }
 
-        if (minValueText != null) minValueText.text = isPercentage ? "0 %" : minVal.ToString("N0"); 
+        if (minValueText != null) minValueText.text = isPercentage ? "0 %" : minVal.ToString("N0");
         if (maxValueText != null) maxValueText.text = isPercentage ? "100 %" : maxVal.ToString("N0");
 
         foreach (BarData bar in allBars)
         {
-            bar.SetHeightRelative(datasetIndex, minVal, maxVal, isPercentage);
-        }
+            float activeVal = (datasetIndex == 1) ? bar.dataset1Value :
+                            (datasetIndex == 2) ? bar.dataset2Value : bar.dataset3Value;
 
-        foreach (BarData bar in allBars)
-        {
-            float activeVal = (datasetIndex == 1) ? bar.dataset1Value : bar.dataset2Value;
             bar.currentValue = isPercentage ? activeVal : Mathf.InverseLerp(minVal, maxVal, activeVal) * 100f;
-
             bar.SetHeightRelative(datasetIndex, minVal, maxVal, isPercentage);
         }
     }
