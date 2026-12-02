@@ -26,6 +26,9 @@ public class BarData : MonoBehaviour
     [Header("Connected Buildings")]
     public Renderer[] buildingRenderers;
 
+    [Header("Semi-Transparent Cap")]
+    public Transform transparentBar; // Must be a sibling (NOT a child of this solid bar)
+
     public void SetHeightRelative(int datasetIndex, float currentDataMin, float currentDataMax, bool isPercentage)
     {
         float rawValue = 0f;
@@ -56,6 +59,25 @@ public class BarData : MonoBehaviour
 
         // Apply height
         transform.localScale = new Vector3(transform.localScale.x, transform.localScale.y, finalHeight);
+
+        // Stack semi-transparent bar directly on top of the solid bar
+        if (transparentBar != null)
+        {
+            float remainingHeight = Mathf.Max(0f, maxVisualHeight - finalHeight);
+            transparentBar.gameObject.SetActive(remainingHeight > 0.01f);
+
+            // Scale the transparent bar along the same local Z axis
+            Vector3 tScale = transparentBar.localScale;
+            transparentBar.localScale = new Vector3(tScale.x, tScale.y, remainingHeight);
+
+            // Place its bottom flush with the exact top of the solid bar
+            Bounds solidBounds = GetComponent<MeshRenderer>().bounds;
+            transparentBar.position = new Vector3(
+                transform.position.x,
+                solidBounds.max.y,
+                transform.position.z
+            );
+        }
 
         // Apply color
         Color finalColor = Color.Lerp(minColor, maxColor, normalizedValue);

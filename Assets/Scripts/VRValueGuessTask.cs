@@ -11,9 +11,13 @@ public class VRValueGuessTask : MonoBehaviour
     public VRStudySectionManager sectionManager;
 
     [Header("Double Confirmation UI")]
-    public GameObject confirmPromptUI; // Canvas text: "Press A again to confirm"
+    public GameObject confirmPromptUI;
+    public TextMeshProUGUI confirmPromptText;
+    public string confirmPromptMessage = "Potvrdiù hodnotu?\nStlaË A znova";
     private bool isWaitingForConfirm = false;
     private bool isTaskActive = false;
+
+
 
     [Header("System Connections")]
     public CSVBarManager manager;
@@ -91,6 +95,7 @@ public class VRValueGuessTask : MonoBehaviour
             if (!isWaitingForConfirm)
             {
                 isWaitingForConfirm = true;
+                if (confirmPromptText != null) confirmPromptText.text = confirmPromptMessage;
                 if (confirmPromptUI != null) confirmPromptUI.SetActive(true);
             }
             else

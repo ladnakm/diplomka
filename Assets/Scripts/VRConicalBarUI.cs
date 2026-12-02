@@ -27,11 +27,20 @@ public class VRConicalBarUI : MonoBehaviour
     public bool generateConeBackdrop = true;
     public Material backdropMaterial;
 
+    [Header("Connector Lines to 3D Bars")]
+    public bool showConnectorLines = true;
+    public Material lineMaterial;                 // Assign a URP Unlit (Transparent) material
+    public Color lineColor = new Color(1f, 1f, 1f, 0.35f);
+    public float lineStartWidth = 0.002f;         // Thickness at the UI bar (2 mm)
+    public float farWidthPerMeter = 0.0015f;      // Scales end thickness by distance so distant lines stay visible
+    public bool connectToTopOf3DBar = true;
+
     private class ConicalBarEntry
     {
         public BarData bar;
         public RectTransform rect;
         public Image image;
+        public LineRenderer line;
         public float lastValue = -1f;
     }
 
@@ -81,7 +90,7 @@ public class VRConicalBarUI : MonoBehaviour
             RectTransform barRect = Instantiate(barUIPrefab, worldSpaceCanvas);
             barRect.gameObject.name = "UI_Bar_" + bar.gameObject.name;
             barRect.pivot = new Vector2(0.5f, 0f);
-            barRect.position = coneCenter + azimuthDir * (bottomRadius - 0.005f);
+            barRect.position = coneCenter + azimuthDir * (bottomRadius + 0.001f);
 
             Quaternion faceInward = Quaternion.LookRotation(azimuthDir, Vector3.up);
             barRect.rotation = faceInward * Quaternion.Euler(coneTiltAngle, 0f, 0f);
@@ -101,7 +110,16 @@ public class VRConicalBarUI : MonoBehaviour
             };
 
             barEntries.Add(entry);
+
+            if (showConnectorLines)
+            {
+                entry.line = CreateConnectorLine(bar.gameObject.name);
+                UpdateConnectorLine(entry);
+            }
+
             ApplyBarHeight(entry, GetBarPercentage(bar));
+
+            
         }
     }
 
@@ -134,6 +152,8 @@ public class VRConicalBarUI : MonoBehaviour
         float heightMeters = normalizedHeight * maxBarHeightMeters;
 
         entry.rect.sizeDelta = new Vector2(barWidthMeters / canvasScale, heightMeters / canvasScale);
+
+        if (entry.line != null) UpdateConnectorLine(entry);
     }
 
     public void HighlightBar(string barName, Color highlightColor)
@@ -198,5 +218,47 @@ public class VRConicalBarUI : MonoBehaviour
         mesh.triangles = triangles;
         mesh.RecalculateNormals();
         mf.mesh = mesh;
+    }
+
+    private LineRenderer CreateConnectorLine(string barName)
+    {
+        GameObject lineObj = new GameObject("ConnectorLine_" + barName);
+        lineObj.transform.SetParent(transform, false);
+
+        LineRenderer lr = lineObj.AddComponent<LineRenderer>();
+        lr.positionCount = 2;
+        lr.useWorldSpace = true;
+        lr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+        lr.receiveShadows = false;
+
+        if (lineMaterial != null)
+            lr.material = lineMaterial;
+        else
+            lr.material = new Material(Shader.Find("Universal Render Pipeline/Unlit"));
+
+        lr.startColor = lineColor;
+        lr.endColor = lineColor;
+        return lr;
+    }
+
+    private void UpdateConnectorLine(ConicalBarEntry entry)
+    {
+        // Start at the top-center of the 2D UI bar
+        Vector3 startPos = entry.rect.TransformPoint(new Vector3(0f, entry.rect.sizeDelta.y, 0f));
+
+        // End at the top (or base) of the 3D bar
+        Vector3 endPos = entry.bar.transform.position;
+        if (connectToTopOf3DBar)
+        {
+            Renderer r = entry.bar.GetComponent<Renderer>();
+            if (r != null) endPos = new Vector3(r.bounds.center.x, r.bounds.max.y, r.bounds.center.z);
+        }
+
+        float distance = Vector3.Distance(startPos, endPos);
+        entry.line.startWidth = lineStartWidth;
+        entry.line.endWidth = Mathf.Max(lineStartWidth, distance * farWidthPerMeter);
+
+        entry.line.SetPosition(0, startPos);
+        entry.line.SetPosition(1, endPos);
     }
 }

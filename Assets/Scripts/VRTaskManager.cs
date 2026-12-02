@@ -31,6 +31,12 @@ public class VRTaskManager : MonoBehaviour
 
     public VRStudySectionManager sectionManager;
 
+    [Header("UI Text (Slovak)")]
+    public string orangeDisplayName = "oranžová";
+    public string purpleDisplayName = "fialová";
+    public string selectPromptFormat = "Vybraná: {0}\nStlač A pre potvrdenie";
+    public string confirmPromptFormat = "Potvrdiť: {0}?\nStlač A znova";
+
     [Header("Connections")]
     public CSVBarManager manager;
     public GameObject arrowPrefab;
@@ -103,8 +109,6 @@ public class VRTaskManager : MonoBehaviour
 
         selectedColor = "";
         isWaitingForConfirm = false;
-        if (confirmPromptUI != null) confirmPromptUI.SetActive(false);
-
         if (currentTaskIndex >= tasks.Count)
         {
             isTaskActive = false;
@@ -112,7 +116,13 @@ public class VRTaskManager : MonoBehaviour
             if (arrowB != null) arrowB.SetActive(false);
             if (compareTaskUI != null) compareTaskUI.SetActive(false);
 
-            if (sectionManager != null) sectionManager.OnSectionComplete();
+            if (distanceTaskScript != null)
+            {
+                if (sectionManager != null)
+                    sectionManager.ShowTutorialTaskIntro(3, () => distanceTaskScript.StartDistanceTasks(activeSection));
+                else
+                    distanceTaskScript.StartDistanceTasks(activeSection);
+            }
             return;
         }
 
@@ -137,19 +147,21 @@ public class VRTaskManager : MonoBehaviour
         // 1. Right Joystick Left / Right to pick a color
         float horizontal = rightJoystick.action.ReadValue<Vector2>().x;
 
-        if (horizontal < -0.5f && selectedColor != "Orange")
+        if(horizontal < -0.5f && selectedColor != "Orange")
         {
             selectedColor = "Orange";
             isWaitingForConfirm = false;
             if (confirmPromptUI != null) confirmPromptUI.SetActive(true);
-            if (confirmPromptText != null) confirmPromptText.text = "Vybraná: Oranžová\nStlačte A na potvrdenie";
+            if (confirmPromptText != null)
+                confirmPromptText.text = string.Format(selectPromptFormat, orangeDisplayName);
         }
         else if (horizontal > 0.5f && selectedColor != "Purple")
         {
             selectedColor = "Purple";
             isWaitingForConfirm = false;
             if (confirmPromptUI != null) confirmPromptUI.SetActive(true);
-            if (confirmPromptText != null) confirmPromptText.text = "Vybraná: Fialová\nStlačte A na potvrdenie";
+            if (confirmPromptText != null)
+                confirmPromptText.text = string.Format(selectPromptFormat, purpleDisplayName);
         }
 
         // 2. Right Primary (A) Double Confirmation (only works after a color is chosen)
@@ -158,14 +170,15 @@ public class VRTaskManager : MonoBehaviour
             if (!isWaitingForConfirm)
             {
                 isWaitingForConfirm = true;
+                string displayColor = (selectedColor == "Orange") ? orangeDisplayName : purpleDisplayName;
                 if (confirmPromptText != null)
-                    confirmPromptText.text = $"Confirm {selectedColor}?\nPress A again";
+                    confirmPromptText.text = string.Format(confirmPromptFormat, displayColor);
             }
             else
             {
                 isWaitingForConfirm = false;
                 if (confirmPromptUI != null) confirmPromptUI.SetActive(false);
-                LogAndNext(selectedColor);
+                LogAndNext(selectedColor); // Still logs "Orange" / "Purple" in English
             }
         }
     }
