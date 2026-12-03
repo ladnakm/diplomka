@@ -12,6 +12,7 @@ public class VRStudySectionManager : MonoBehaviour
     [Header("Section Intro UI")]
     public GameObject sectionIntroCanvas;
     public TextMeshProUGUI sectionIntroText;
+    private int ignoreInputFrame = -1;
 
     [TextArea(3, 6)]
     public string tutorialIntroText = "Welcome to the Tutorial.\nYou will practice all three tasks.\n\nPress A / X to begin.";
@@ -69,6 +70,7 @@ public class VRStudySectionManager : MonoBehaviour
 
     void Update()
     {
+        if (Time.frameCount == ignoreInputFrame) return;
         if (VRBarScaleMode.isScalingModeActive) return;
         if (Time.frameCount == ignoreConfirmFrame) return; // <-- Prevents accidental double-confirm
 
@@ -150,6 +152,8 @@ public class VRStudySectionManager : MonoBehaviour
 
     private void ShowSectionIntro(int sectionNumber)
     {
+        ignoreInputFrame = Time.frameCount;
+
         if (sectionIntroText != null)
         {
             if (sectionNumber == 0) sectionIntroText.text = tutorialIntroText;

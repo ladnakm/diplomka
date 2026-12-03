@@ -2,6 +2,7 @@ using UnityEngine;
 using System.Collections.Generic;
 using UnityEngine.InputSystem;
 using TMPro;
+using UnityEngine.UI;
 
 [System.Serializable]
 public class ResearchTask
@@ -30,6 +31,10 @@ public class VRTaskManager : MonoBehaviour
     private float taskStartTime;
 
     public VRStudySectionManager sectionManager;
+
+    [Header("Selection Highlights")]
+    public Outline orangeHighlight;
+    public Outline purpleHighlight;
 
     [Header("UI Text (Slovak)")]
     public string orangeDisplayName = "oranžová";
@@ -65,6 +70,12 @@ public class VRTaskManager : MonoBehaviour
     private BarData currentBarA;
     private BarData currentBarB;
     private string pendingSelection = ""; // Remembers the choice before confirming
+
+    private void UpdateSelectionHighlight(string color)
+    {
+        if (orangeHighlight != null) orangeHighlight.enabled = (color == "Orange");
+        if (purpleHighlight != null) purpleHighlight.enabled = (color == "Purple");
+    }
 
     void OnEnable()
     {
@@ -108,6 +119,7 @@ public class VRTaskManager : MonoBehaviour
         pendingSelection = ""; // Reset selection for the new task
 
         selectedColor = "";
+        UpdateSelectionHighlight("");
         isWaitingForConfirm = false;
         if (currentTaskIndex >= tasks.Count)
         {
@@ -151,6 +163,7 @@ public class VRTaskManager : MonoBehaviour
         {
             selectedColor = "Orange";
             isWaitingForConfirm = false;
+            UpdateSelectionHighlight("Orange");
             if (confirmPromptUI != null) confirmPromptUI.SetActive(true);
             if (confirmPromptText != null)
                 confirmPromptText.text = string.Format(selectPromptFormat, orangeDisplayName);
@@ -159,6 +172,7 @@ public class VRTaskManager : MonoBehaviour
         {
             selectedColor = "Purple";
             isWaitingForConfirm = false;
+            UpdateSelectionHighlight("Purple");
             if (confirmPromptUI != null) confirmPromptUI.SetActive(true);
             if (confirmPromptText != null)
                 confirmPromptText.text = string.Format(selectPromptFormat, purpleDisplayName);

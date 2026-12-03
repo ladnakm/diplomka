@@ -2,6 +2,7 @@ using UnityEngine;
 using System.Collections.Generic;
 using UnityEngine.InputSystem;
 using TMPro;
+using UnityEngine.UI;
 
 public class VRDistanceTask : MonoBehaviour
 {
@@ -20,6 +21,10 @@ public class VRDistanceTask : MonoBehaviour
     private string selectedColor = "";
     private bool isWaitingForConfirm = false;
     private bool isTaskActive = false;
+
+    [Header("Selection Highlights")]
+    public Outline orangeHighlight;
+    public Outline purpleHighlight;
 
     [Header("UI Text (Slovak)")]
     public string orangeDisplayName = "oranžová";
@@ -54,7 +59,13 @@ public class VRDistanceTask : MonoBehaviour
     private GameObject arrowB;
     private BarData currentBarA;
     private BarData currentBarB;
-    private string pendingSelection = ""; 
+    private string pendingSelection = "";
+
+    private void UpdateSelectionHighlight(string color)
+    {
+        if (orangeHighlight != null) orangeHighlight.enabled = (color == "Orange");
+        if (purpleHighlight != null) purpleHighlight.enabled = (color == "Purple");
+    }
 
     void OnEnable()
     {
@@ -96,6 +107,7 @@ public class VRDistanceTask : MonoBehaviour
     {
         pendingSelection = "";
         selectedColor = "";
+        UpdateSelectionHighlight("");
         isWaitingForConfirm = false;
         if (confirmPromptUI != null) confirmPromptUI.SetActive(false);
 
@@ -135,6 +147,7 @@ public class VRDistanceTask : MonoBehaviour
         {
             selectedColor = "Orange";
             isWaitingForConfirm = false;
+            UpdateSelectionHighlight("Orange");
             if (confirmPromptUI != null) confirmPromptUI.SetActive(true);
             if (confirmPromptText != null)
                 confirmPromptText.text = string.Format(selectPromptFormat, orangeDisplayName);
@@ -143,6 +156,7 @@ public class VRDistanceTask : MonoBehaviour
         {
             selectedColor = "Purple";
             isWaitingForConfirm = false;
+            UpdateSelectionHighlight("Purple");
             if (confirmPromptUI != null) confirmPromptUI.SetActive(true);
             if (confirmPromptText != null)
                 confirmPromptText.text = string.Format(selectPromptFormat, purpleDisplayName);

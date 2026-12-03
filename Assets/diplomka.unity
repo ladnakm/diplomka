@@ -1641,8 +1641,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.00036621094, y: 39.998596}
-  m_SizeDelta: {x: 40, y: 25}
+  m_AnchoredPosition: {x: 0, y: 33}
+  m_SizeDelta: {x: 50, y: 43}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &339472128
 MonoBehaviour:
@@ -1657,7 +1657,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
   m_Material: {fileID: 0}
-  m_Color: {r: 0.8490566, g: 0.8490566, b: 0.8490566, a: 1}
+  m_Color: {r: 0.6, g: 0.6, b: 0.6, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1741,6 +1741,8 @@ MonoBehaviour:
   rightConfirmButton: {fileID: 5134244229257931194, guid: c348712bda248c246b8c49b3db54643f, type: 3}
   confirmPromptUI: {fileID: 1317173019}
   confirmPromptText: {fileID: 1317173021}
+  orangeHighlight: {fileID: 1636563113}
+  purpleHighlight: {fileID: 1005584956}
   orangeDisplayName: "oran\u017Eov\xE1"
   purpleDisplayName: "fialov\xE1"
   selectPromptFormat: "Vybran\xE1: {0}\nStla\u010D A pre potvrdenie"
@@ -4949,8 +4951,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 40}
-  m_SizeDelta: {x: 40, y: 30}
+  m_AnchoredPosition: {x: 0, y: 32}
+  m_SizeDelta: {x: 45, y: 42}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &934967456
 MonoBehaviour:
@@ -5055,6 +5057,7 @@ GameObject:
   - component: {fileID: 1005584955}
   - component: {fileID: 1005584954}
   - component: {fileID: 1005584953}
+  - component: {fileID: 1005584956}
   m_Layer: 5
   m_Name: Purple_Button
   m_TagString: Untagged
@@ -5157,7 +5160,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 65d31ca9600c4654e886aa7bab36e94b, type: 3}
+  m_Sprite: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -5166,7 +5169,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 7
 --- !u!222 &1005584955
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -5175,6 +5178,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1005584951}
   m_CullTransparentMesh: 1
+--- !u!114 &1005584956
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1005584951}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0, g: 0.8509804, b: 0.101960786, a: 1}
+  m_EffectDistance: {x: 1, y: -1}
+  m_UseGraphicAlpha: 1
 --- !u!4 &1026195482 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 765651308794128797, guid: f3c84a0f68432014180f4ad8a89be63b, type: 3}
@@ -5709,6 +5727,8 @@ MonoBehaviour:
   confirmPromptText: {fileID: 1317173021}
   scaleModeScript: {fileID: 1237452316}
   sectionManager: {fileID: 1270596632}
+  orangeHighlight: {fileID: 2039297239}
+  purpleHighlight: {fileID: 1889543115}
   orangeDisplayName: "oran\u017Eov\xE1"
   purpleDisplayName: "fialov\xE1"
   selectPromptFormat: "Vybran\xE1: {0}\nStla\u010D A pre potvrdenie"
@@ -5866,17 +5886,17 @@ MonoBehaviour:
   section3IntroText: "Sekcia 3 - \u0160k\xE1lovanie\nV tejto sekcii je teraz dostupn\xE1
     mo\u017Enos\u0165 \u0161k\xE1lova\u0165 grafy, samotn\xE9 zadania s\xFA v\u0161ak
     rovnak\xE9\n\nStla\u010Dte A na pravom ovl\xE1da\u010Di pre pokra\u010Dovanie"
-  tutorialTask1Text: "Zadanie 1 - Odhad hodnoty grafu\nPosu\u0148te joystick nahor
-    alebo nadol aby sa zmenila odhadovan\xE1 percentu\xE1lna hodnota. Na potvrdenie
+  tutorialTask1Text: "Zadanie 1 - Odhad hodnoty grafu\nPosu\u0148te PRAV\xDD joystick
+    NAHOR alebo NADOL aby sa zmenila odhadovan\xE1 percentu\xE1lna hodnota. Na potvrdenie
     v\xFDberu je potrebn\xE9 stla\u010Di\u0165 A.\n\nStla\u010Dte A na pravom ovl\xE1da\u010Di
     pre pokra\u010Dovanie"
-  tutorialTask2Text: "Zadanie 2 - Porovnanie hodn\xF4t 2 grafov\nPosu\u0148te joystick
-    doprava alebo do\u013Eava pre v\xFDber grafu, ktor\xFD m\xE1 z dvojice vy\u0161\u0161iu
-    hodnotu. Na potvrdenie v\xFDberu je potrebn\xE9 stla\u010Di\u0165 A.\n\nStla\u010Dte
-    A na pravom ovl\xE1da\u010Di pre pokra\u010Dovanie"
+  tutorialTask2Text: "Zadanie 2 - Porovnanie hodn\xF4t 2 grafov\nPosu\u0148te PRAV\xDD
+    joystick DOPRAVA alebo DO\u013DAVA pre v\xFDber grafu, ktor\xFD m\xE1 z dvojice
+    vy\u0161\u0161iu hodnotu. Na potvrdenie v\xFDberu je potrebn\xE9 stla\u010Di\u0165
+    A.\n\nStla\u010Dte A na pravom ovl\xE1da\u010Di pre pokra\u010Dovanie"
   tutorialTask3Text: "Zadanie 3 - Porovnanie vzdialenost\xED 2 grafov\nPosu\u0148te
-    joystick doprava alebo do\u013Eava pre v\xFDber grafu, ktor\xFD je z dvojice
-    bli\u017E\u0161ie k v\xE1m. Na potvrdenie v\xFDberu je potrebn\xE9 stla\u010Di\u0165
+    PRAV\xDD joystick DOPRAVA alebo DO\u013DAVA pre v\xFDber grafu, ktor\xFD je z
+    dvojice bli\u017E\u0161ie k v\xE1m. Na potvrdenie v\xFDberu je potrebn\xE9 stla\u010Di\u0165
     A.\n\nStla\u010Dte A na pravom ovl\xE1da\u010Di pre pokra\u010Dovanie"
   leftConfirmButton: {fileID: 0}
   rightConfirmButton: {fileID: 5134244229257931194, guid: c348712bda248c246b8c49b3db54643f, type: 3}
@@ -9396,6 +9416,7 @@ GameObject:
   - component: {fileID: 1636563112}
   - component: {fileID: 1636563111}
   - component: {fileID: 1636563110}
+  - component: {fileID: 1636563113}
   m_Layer: 5
   m_Name: Orange_Button
   m_TagString: Untagged
@@ -9498,7 +9519,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 65d31ca9600c4654e886aa7bab36e94b, type: 3}
+  m_Sprite: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -9507,7 +9528,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 7
 --- !u!222 &1636563112
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -9516,6 +9537,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1636563108}
   m_CullTransparentMesh: 1
+--- !u!114 &1636563113
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1636563108}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0, g: 0.8509804, b: 0.101960786, a: 1}
+  m_EffectDistance: {x: 1, y: -1}
+  m_UseGraphicAlpha: 1
 --- !u!20 &1642272456 stripped
 Camera:
   m_CorrespondingSourceObject: {fileID: 1767192439, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
@@ -9809,8 +9845,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 2}
-  m_SizeDelta: {x: 105, y: 46}
+  m_AnchoredPosition: {x: 0, y: 5}
+  m_SizeDelta: {x: 108, y: 48}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1758394037
 MonoBehaviour:
@@ -9909,8 +9945,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.00036621094, y: 0}
-  m_SizeDelta: {x: 105, y: 45}
+  m_AnchoredPosition: {x: 0, y: 5}
+  m_SizeDelta: {x: 108, y: 48}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1775085555
 MonoBehaviour:
@@ -10132,6 +10168,7 @@ GameObject:
   - component: {fileID: 1889543114}
   - component: {fileID: 1889543113}
   - component: {fileID: 1889543112}
+  - component: {fileID: 1889543115}
   m_Layer: 5
   m_Name: Purple_Button
   m_TagString: Untagged
@@ -10234,7 +10271,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 65d31ca9600c4654e886aa7bab36e94b, type: 3}
+  m_Sprite: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -10243,7 +10280,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 7
 --- !u!222 &1889543114
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -10252,6 +10289,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1889543110}
   m_CullTransparentMesh: 1
+--- !u!114 &1889543115
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1889543110}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0, g: 0.8509804, b: 0.101960786, a: 1}
+  m_EffectDistance: {x: 1, y: -1}
+  m_UseGraphicAlpha: 1
 --- !u!1 &1896945901
 GameObject:
   m_ObjectHideFlags: 0
@@ -10286,8 +10338,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.00036621094, y: 39.998596}
-  m_SizeDelta: {x: 40, y: 25}
+  m_AnchoredPosition: {x: 0, y: 33}
+  m_SizeDelta: {x: 50, y: 43}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1896945903
 MonoBehaviour:
@@ -10936,6 +10988,7 @@ GameObject:
   - component: {fileID: 2039297238}
   - component: {fileID: 2039297237}
   - component: {fileID: 2039297236}
+  - component: {fileID: 2039297239}
   m_Layer: 5
   m_Name: Orange_Button
   m_TagString: Untagged
@@ -11038,7 +11091,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 65d31ca9600c4654e886aa7bab36e94b, type: 3}
+  m_Sprite: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -11047,7 +11100,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 7
 --- !u!222 &2039297238
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -11056,6 +11109,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2039297234}
   m_CullTransparentMesh: 1
+--- !u!114 &2039297239
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2039297234}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0, g: 0.8509804, b: 0.101960786, a: 1}
+  m_EffectDistance: {x: 1, y: -1}
+  m_UseGraphicAlpha: 1
 --- !u!1 &2043676605 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -8649507085763859003, guid: f3c84a0f68432014180f4ad8a89be63b, type: 3}
