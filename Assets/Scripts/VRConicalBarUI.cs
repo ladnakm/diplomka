@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
+using UnityEngine.EventSystems;
 
 public class VRConicalBarUI : MonoBehaviour
 {
@@ -27,6 +29,20 @@ public class VRConicalBarUI : MonoBehaviour
     public bool generateConeBackdrop = true;
     public Material backdropMaterial;
 
+    [Header("Percentage Reference Rings")]
+    public bool showPercentageLines = true;
+    public float[] percentageLevels = { 25f, 50f, 75f, 100f };
+    public Material percentageLineMaterial;          // Assign a URP Unlit (Transparent) material
+    public Color percentageLineColor = new Color(1f, 1f, 1f, 0.6f);
+    public float percentageLineWidth = 0.0025f;      // Thickness in meters (2.5 mm)
+    public float ringInwardOffset = 0.002f;          // Keeps rings slightly in front of the backdrop
+
+    public bool showPercentageLabels = true;
+    public int labelRepeatCount = 4;            // 4 = every 90 degrees around the cone
+    public float labelFontSize = 18f;           // In Canvas units (at 0.001 scale, ~1.8 cm tall)
+    public Color labelColor = Color.white;
+    public TMP_FontAsset labelFont;             // Optional: leave empty for default TMP font
+
     [Header("Connector Lines to 3D Bars")]
     public bool showConnectorLines = true;
     public Material lineMaterial;                 // Assign a URP Unlit (Transparent) material
@@ -34,6 +50,13 @@ public class VRConicalBarUI : MonoBehaviour
     public float lineStartWidth = 0.002f;         // Thickness at the UI bar (2 mm)
     public float farWidthPerMeter = 0.0015f;      // Scales end thickness by distance so distant lines stay visible
     public bool connectToTopOf3DBar = true;
+    public Color lineHighlightColor = Color.yellow;
+    public float lineHighlightWidthMultiplier = 2.5f;
+    public float valueDepthOffsetMeters = 0.005f; // Pushes shorter bars up to 5 mm closer to the user
+
+    private Vector3 coneCenter;
+    private void OnBarHoverEnter(ConicalBarEntry entry) => SetLineHighlight(entry, true);
+    private void OnBarHoverExit(ConicalBarEntry entry) => SetLineHighlight(entry, false);
 
     private class ConicalBarEntry
     {
@@ -41,7 +64,9 @@ public class VRConicalBarUI : MonoBehaviour
         public RectTransform rect;
         public Image image;
         public LineRenderer line;
+        public Vector3 azimuthDir;
         public float lastValue = -1f;
+        public bool isHovered = false;
     }
 
     private readonly List<ConicalBarEntry> barEntries = new List<ConicalBarEntry>();
@@ -63,7 +88,7 @@ public class VRConicalBarUI : MonoBehaviour
         }
 
         Transform originRef = userStartReference != null ? userStartReference : Camera.main.transform;
-        Vector3 coneCenter = new Vector3(
+        coneCenter = new Vector3(
             originRef.position.x,
             originRef.position.y + heightOffset,
             originRef.position.z
@@ -72,6 +97,11 @@ public class VRConicalBarUI : MonoBehaviour
         if (generateConeBackdrop)
         {
             CreateConeBackdropMesh(coneCenter);
+        }
+
+        if (showPercentageLines)
+        {
+            CreatePercentageRings(coneCenter);
         }
 
         canvasScale = worldSpaceCanvas.lossyScale.x;
@@ -99,6 +129,7 @@ public class VRConicalBarUI : MonoBehaviour
             if (img != null)
             {
                 img.color = defaultBarColor;
+                img.raycastTarget = true;
                 uiBarsByName[bar.gameObject.name.ToLower()] = img;
             }
 
@@ -106,10 +137,12 @@ public class VRConicalBarUI : MonoBehaviour
             {
                 bar = bar,
                 rect = barRect,
-                image = img
+                image = img,
+                azimuthDir = azimuthDir
             };
 
             barEntries.Add(entry);
+            ApplyBarHeight(entry, GetBarPercentage(bar));
 
             if (showConnectorLines)
             {
@@ -117,15 +150,20 @@ public class VRConicalBarUI : MonoBehaviour
                 UpdateConnectorLine(entry);
             }
 
+
+            ConicalBarHover hover = barRect.gameObject.AddComponent<ConicalBarHover>();
+            hover.Init(this, entry);
             ApplyBarHeight(entry, GetBarPercentage(bar));
 
             
         }
+
+        SortBarsByValue();
     }
 
     void Update()
     {
-        // Automatically syncs 2D bars whenever any 3D bar's value changes
+        bool anyChanged = false;
         for (int i = 0; i < barEntries.Count; i++)
         {
             ConicalBarEntry entry = barEntries[i];
@@ -135,8 +173,11 @@ public class VRConicalBarUI : MonoBehaviour
             if (!Mathf.Approximately(currentVal, entry.lastValue))
             {
                 ApplyBarHeight(entry, currentVal);
+                anyChanged = true;
             }
         }
+
+        if (anyChanged) SortBarsByValue();
     }
 
     private float GetBarPercentage(BarData bar)
@@ -260,5 +301,150 @@ public class VRConicalBarUI : MonoBehaviour
 
         entry.line.SetPosition(0, startPos);
         entry.line.SetPosition(1, endPos);
+
+        float widthMult = entry.isHovered ? lineHighlightWidthMultiplier : 1f;
+        entry.line.startWidth = lineStartWidth * widthMult;
+        entry.line.endWidth = Mathf.Max(lineStartWidth, distance * farWidthPerMeter) * widthMult;
+    }
+
+    private void CreatePercentageRings(Vector3 center)
+    {
+        GameObject ringsParent = new GameObject("Conical_UI_PercentageRings");
+        ringsParent.transform.SetParent(transform, false);
+
+        int segments = 72;
+        float tiltRad = coneTiltAngle * Mathf.Deg2Rad;
+
+        foreach (float pct in percentageLevels)
+        {
+            float normalized = Mathf.Clamp01(pct / maxPercentage);
+            float slopeDist = maxBarHeightMeters * normalized;
+
+            float ringRadius = (bottomRadius - ringInwardOffset) + Mathf.Sin(tiltRad) * slopeDist;
+            float ringY = center.y + Mathf.Cos(tiltRad) * slopeDist;
+
+            GameObject ringObj = new GameObject($"Ring_{pct}pct");
+            ringObj.transform.SetParent(ringsParent.transform, false);
+
+            LineRenderer lr = ringObj.AddComponent<LineRenderer>();
+            lr.useWorldSpace = true;
+            lr.loop = true;
+            lr.positionCount = segments;
+            lr.startWidth = percentageLineWidth;
+            lr.endWidth = percentageLineWidth;
+            lr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            lr.receiveShadows = false;
+
+            lr.material = percentageLineMaterial != null
+                ? percentageLineMaterial
+                : new Material(Shader.Find("Universal Render Pipeline/Unlit"));
+
+            lr.startColor = percentageLineColor;
+            lr.endColor = percentageLineColor;
+
+            for (int i = 0; i < segments; i++)
+            {
+                float angle = (i / (float)segments) * Mathf.PI * 2f;
+                Vector3 pos = new Vector3(
+                    center.x + Mathf.Sin(angle) * ringRadius,
+                    ringY,
+                    center.z + Mathf.Cos(angle) * ringRadius
+                );
+                lr.SetPosition(i, pos);
+            }
+
+            if (showPercentageLabels && worldSpaceCanvas != null && labelRepeatCount > 0)
+            {
+                CreateRingLabels(center, ringRadius, ringY, pct);
+            }
+        }
+    }
+
+    private void CreateRingLabels(Vector3 center, float ringRadius, float ringY, float pct)
+    {
+        float labelRadius = ringRadius - 0.003f; // Slightly in front of the ring to prevent z-fighting
+
+        for (int j = 0; j < labelRepeatCount; j++)
+        {
+            float angle = (j / (float)labelRepeatCount) * Mathf.PI * 2f;
+            Vector3 azimuthDir = new Vector3(Mathf.Sin(angle), 0f, Mathf.Cos(angle));
+
+            GameObject labelObj = new GameObject($"Label_{pct}pct_{j}");
+            RectTransform rt = labelObj.AddComponent<RectTransform>();
+            rt.SetParent(worldSpaceCanvas, false);
+
+            rt.sizeDelta = new Vector2(80f, 30f);
+            rt.position = new Vector3(
+                center.x + azimuthDir.x * labelRadius,
+                ringY,
+                center.z + azimuthDir.z * labelRadius
+            );
+            rt.rotation = Quaternion.LookRotation(azimuthDir, Vector3.up) * Quaternion.Euler(coneTiltAngle, 0f, 0f);
+
+            TextMeshProUGUI tmp = labelObj.AddComponent<TextMeshProUGUI>();
+            tmp.text = $"{Mathf.RoundToInt(pct)} %";
+            tmp.fontSize = labelFontSize;
+            tmp.color = labelColor;
+            tmp.alignment = TextAlignmentOptions.Center;
+            tmp.raycastTarget = false;
+            if (labelFont != null) tmp.font = labelFont;
+        }
+    }
+
+    private void SortBarsByValue()
+    {
+        // Sort descending: highest value first (drawn behind), lowest value last (drawn in front)
+        barEntries.Sort((a, b) => b.lastValue.CompareTo(a.lastValue));
+
+        for (int i = 0; i < barEntries.Count; i++)
+        {
+            ConicalBarEntry entry = barEntries[i];
+            if (entry.rect == null) continue;
+
+            // 1. UI draw order
+            entry.rect.SetSiblingIndex(i);
+
+            // 2. Tiny 3D radial offset so shorter bars sit slightly closer to the user
+            float normalized = Mathf.Clamp01(entry.lastValue / maxPercentage);
+            float closerOffset = (1f - normalized) * valueDepthOffsetMeters;
+
+            if (entry.line != null) UpdateConnectorLine(entry);
+        }
+    }
+
+    private void SetLineHighlight(ConicalBarEntry entry, bool highlighted)
+    {
+        if (entry == null || entry.line == null) return;
+        entry.isHovered = highlighted;
+
+        Color targetColor = highlighted ? lineHighlightColor : lineColor;
+        entry.line.startColor = targetColor;
+        entry.line.endColor = targetColor;
+
+        UpdateConnectorLine(entry);
+    }
+
+    
+}
+
+public class ConicalBarHover : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+{
+    private VRConicalBarUI uiManager;
+    private object barEntry; // Uses VRConicalBarUI's internal entry
+
+    public void Init(VRConicalBarUI manager, object entry)
+    {
+        uiManager = manager;
+        barEntry = entry;
+    }
+
+    public void OnPointerEnter(PointerEventData eventData)
+    {
+        uiManager?.SendMessage("OnBarHoverEnter", barEntry, SendMessageOptions.DontRequireReceiver);
+    }
+
+    public void OnPointerExit(PointerEventData eventData)
+    {
+        uiManager?.SendMessage("OnBarHoverExit", barEntry, SendMessageOptions.DontRequireReceiver);
     }
 }

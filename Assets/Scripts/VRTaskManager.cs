@@ -149,11 +149,18 @@ public class VRTaskManager : MonoBehaviour
             UpdateArrowPositions();
         }
         taskStartTime = Time.time;
+        VRControllerHighlighter.Instance?.HighlightControls(rightStick: true, rightA: true);
     }
 
     void Update()
     {
-        if (!isTaskActive || VRBarScaleMode.isScalingModeActive) return;
+        if (!isTaskActive) return;
+
+        if (VRBarScaleMode.isScalingModeActive)
+        {
+            UpdateArrowPositions(); // Keeps arrows locked to the top of the bars while scaling
+            return;
+        }
         if (rightJoystick == null || rightJoystick.action == null || rightConfirmButton == null || rightConfirmButton.action == null) return;
 
         // 1. Right Joystick Left / Right to pick a color
@@ -200,12 +207,14 @@ public class VRTaskManager : MonoBehaviour
     public void SelectOrange()
     {
         pendingSelection = "Orange";
+        VRControllerHighlighter.Instance?.HighlightControls(rightStick: true, rightA: true);
         Debug.Log("[RESEARCH] Orange selected. Press A/X or Enter to confirm.");
     }
 
     public void SelectPurple()
     {
         pendingSelection = "Purple";
+        VRControllerHighlighter.Instance?.HighlightControls(rightStick: true, rightA: true);
         Debug.Log("[RESEARCH] Purple selected. Press A/X or Enter to confirm.");
     }
 

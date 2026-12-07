@@ -4,6 +4,8 @@ public class BarData : MonoBehaviour
 {
     private Color lastDataColor;
 
+    private float baseRemainingHeight = 0f;
+
     [Header("Current Bar Value")]
     public float currentValue; // Stores the currently active percentage (0-100)
 
@@ -32,6 +34,7 @@ public class BarData : MonoBehaviour
     public void SetHeightRelative(int datasetIndex, float currentDataMin, float currentDataMax, bool isPercentage)
     {
         float rawValue = 0f;
+        
 
         if (datasetIndex == 1) rawValue = dataset1Value;
         else if (datasetIndex == 2) rawValue = dataset2Value;
@@ -95,6 +98,9 @@ public class BarData : MonoBehaviour
                 }
             }
         }
+
+        baseRemainingHeight = Mathf.Max(0f, maxVisualHeight - finalHeight);
+        SyncTransparentBar(VRBarScaleMode.currentScaleMultiplier);
     }
 
     public void SetBuildingColorMode(bool useDataColor, Color neutralGrey)
@@ -110,5 +116,24 @@ public class BarData : MonoBehaviour
                 }
             }
         }
+    }
+
+    public void SyncTransparentBar(float scaleMultiplier)
+    {
+        if (transparentBar == null) return;
+
+        float scaledRemaining = baseRemainingHeight * scaleMultiplier;
+        transparentBar.gameObject.SetActive(scaledRemaining > 0.01f);
+
+        Vector3 tScale = transparentBar.localScale;
+        transparentBar.localScale = new Vector3(tScale.x, tScale.y, scaledRemaining);
+
+        // Snap bottom of transparent bar to the exact current top of the colored bar
+        Bounds solidBounds = GetComponent<MeshRenderer>().bounds;
+        transparentBar.position = new Vector3(
+            transform.position.x,
+            solidBounds.max.y,
+            transform.position.z
+        );
     }
 }

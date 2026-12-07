@@ -64,7 +64,7 @@ public class VRStudySectionManager : MonoBehaviour
     {
         if (scaleTutorialCanvas != null) scaleTutorialCanvas.SetActive(false);
         if (proceedToSection3Prompt != null) proceedToSection3Prompt.SetActive(false);
-        if (sectionIntroCanvas != null) sectionIntroCanvas.SetActive(false); // <-- Add this
+        if (sectionIntroCanvas != null) sectionIntroCanvas.SetActive(false);
         Invoke(nameof(StartFirstSection), 2.0f);
     }
 
@@ -166,6 +166,7 @@ public class VRStudySectionManager : MonoBehaviour
             sectionIntroCanvas.SetActive(true);
 
         waitingForSectionIntroConfirm = true;
+        VRControllerHighlighter.Instance?.HighlightControls(rightA: true);
     }
 
     private void BeginCurrentSectionTasks()
@@ -206,6 +207,7 @@ public class VRStudySectionManager : MonoBehaviour
         pendingTaskStartCallback = onConfirm;
         waitingForTaskIntroConfirm = true;
         ignoreConfirmFrame = Time.frameCount;
+        VRControllerHighlighter.Instance?.HighlightControls(rightA: true);
     }
 
     // Called automatically by VRDistanceTask when Task 3 finishes
@@ -225,6 +227,7 @@ public class VRStudySectionManager : MonoBehaviour
         {
             Debug.Log("========== ALL SECTIONS COMPLETE! STUDY FINISHED ==========");
             if (scaleModeScript != null) scaleModeScript.allowScaling = false;
+            VRControllerHighlighter.Instance?.HighlightControls(rightA: true);
             if (VRStudyLogger.Instance != null) VRStudyLogger.Instance.ExportCSV();
         }
     }
@@ -237,7 +240,7 @@ public class VRStudySectionManager : MonoBehaviour
         if (scaleTutorialCanvas != null)
             scaleTutorialCanvas.SetActive(true);
         if (proceedToSection3Prompt != null)
-            proceedToSection3Prompt.SetActive(false);
+            proceedToSection3Prompt.SetActive(true);
 
         if (scaleModeScript != null)
             scaleModeScript.StartMiniTutorial(OnScaleMiniTutorialComplete);
@@ -254,6 +257,7 @@ public class VRStudySectionManager : MonoBehaviour
             proceedToSection3Prompt.SetActive(true);
 
         waitingForSection3Confirm = true;
+        VRControllerHighlighter.Instance?.HighlightControls(rightA: true);
 
         float miniTutDuration = Time.time - miniTutorialStartTime;
         bool didScale = false;

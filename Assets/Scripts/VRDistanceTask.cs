@@ -27,10 +27,10 @@ public class VRDistanceTask : MonoBehaviour
     public Outline purpleHighlight;
 
     [Header("UI Text (Slovak)")]
-    public string orangeDisplayName = "oranûov·";
-    public string purpleDisplayName = "fialov·";
-    public string selectPromptFormat = "Vybran·: {0}\nStlaË A pre potvrdenie";
-    public string confirmPromptFormat = "Potvrdiù: {0}?\nStlaË A znova";
+    public string orangeDisplayName = "oranÔøΩovÔøΩ";
+    public string purpleDisplayName = "fialovÔøΩ";
+    public string selectPromptFormat = "VybranÔøΩ: {0}\nStlaÔøΩ A pre potvrdenie";
+    public string confirmPromptFormat = "PotvrdiÔøΩ: {0}?\nStlaÔøΩ A znova";
 
     [Header("Connections")]
     public CSVBarManager manager;
@@ -133,11 +133,18 @@ public class VRDistanceTask : MonoBehaviour
             UpdateArrowPositions();
         }
         taskStartTime = Time.time;
+        VRControllerHighlighter.Instance?.HighlightControls(rightStick: true, rightA: true);
     }
 
     void Update()
     {
-        if (!isTaskActive || VRBarScaleMode.isScalingModeActive) return;
+        if (!isTaskActive) return;
+
+        if (VRBarScaleMode.isScalingModeActive)
+        {
+            UpdateArrowPositions(); // Keeps arrows locked to the top of the bars while scaling
+            return;
+        }
         if (rightJoystick == null || rightJoystick.action == null || rightConfirmButton == null || rightConfirmButton.action == null) return;
 
         // 1. Right Joystick Left / Right to pick a color
@@ -184,12 +191,14 @@ public class VRDistanceTask : MonoBehaviour
     public void SelectOrange()
     {
         pendingSelection = "Orange";
+        VRControllerHighlighter.Instance?.HighlightControls(rightStick: true, rightA: true);
         Debug.Log("[RESEARCH] Orange selected. Press A/X or Enter to confirm.");
     }
 
     public void SelectPurple()
     {
         pendingSelection = "Purple";
+        VRControllerHighlighter.Instance?.HighlightControls(rightStick: true, rightA: true);
         Debug.Log("[RESEARCH] Purple selected. Press A/X or Enter to confirm.");
     }
 

@@ -26,7 +26,7 @@ RenderSettings:
   m_AmbientIntensity: 1
   m_AmbientMode: 0
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
-  m_SkyboxMaterial: {fileID: 10304, guid: 0000000000000000f000000000000000, type: 0}
+  m_SkyboxMaterial: {fileID: 2100000, guid: e391f00234292cc4f935308c11cf0e54, type: 2}
   m_HaloStrength: 0.5
   m_FlareStrength: 1
   m_FlareFadeSpeed: 3
@@ -293,7 +293,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 50}
+  m_SizeDelta: {x: 110, y: 54}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &8249822
 MonoBehaviour:
@@ -315,8 +315,11 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Stla\u010Dte A alebo B na pravom ovl\xE1da\u010Di na presun do \u010Fal\u0161ej
-    sekcie \xFAloh"
+  m_text: "Mini-tutori\xE1l\n\nStla\u010Den\xEDm X na \u013DAVOM ovl\xE1da\u010Di
+    sa spr\xEDstupn\xED mo\u017Enos\u0165 \u0161k\xE1lova\u0165 grafy. Pos\xFAvan\xEDm
+    joysticku NAHOR alebo NADOL sa zmen\xED v\xFD\u0161ka v\u0161etk\xFDch grafov.
+    Op\xE4tovn\xFDm stla\u010Den\xEDm X sa vypne \u0161k\xE1lovanie.\n\nPre pokra\u010Dovanie
+    stla\u010Dte A "
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: 79459efec17a4d00a321bdcc27bbc385, type: 2}
@@ -343,8 +346,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 6
-  m_fontSizeBase: 6
+  m_fontSize: 5
+  m_fontSizeBase: 5
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -452,6 +455,11 @@ MonoBehaviour:
   maxColor: {r: 0, g: 0, b: 0.45, a: 1}
   buildingRenderers: []
   transparentBar: {fileID: 0}
+--- !u!4 &77782562 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8630533244937560341, guid: bdac33d8bf9477b4e818d815bbbd2f98, type: 3}
+  m_PrefabInstance: {fileID: 1209845228}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &81850651 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -2268055703429166845, guid: f3c84a0f68432014180f4ad8a89be63b, type: 3}
@@ -921,7 +929,7 @@ GameObject:
   - component: {fileID: 148488122}
   - component: {fileID: 148488121}
   - component: {fileID: 148488120}
-  - component: {fileID: 148488119}
+  - component: {fileID: 148488123}
   m_Layer: 5
   m_Name: Conical_Bars_Canvas
   m_TagString: Untagged
@@ -929,23 +937,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &148488119
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 148488118}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.GraphicRaycaster
-  m_IgnoreReversedGraphics: 1
-  m_BlockingObjects: 0
-  m_BlockingMask:
-    serializedVersion: 2
-    m_Bits: 4294967295
 --- !u!114 &148488120
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1012,6 +1003,25 @@ RectTransform:
   m_AnchoredPosition: {x: 556, y: 628.44}
   m_SizeDelta: {x: 1112, y: 580}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &148488123
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 148488118}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7951c64acb0fa62458bf30a60089fe2d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.UI.TrackedDeviceGraphicRaycaster
+  m_IgnoreReversedGraphics: 0
+  m_CheckFor2DOcclusion: 0
+  m_CheckFor3DOcclusion: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RaycastTriggerInteraction: 1
 --- !u!4 &159559377 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3213768478750600113, guid: f3c84a0f68432014180f4ad8a89be63b, type: 3}
@@ -1429,6 +1439,63 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 200, y: 200}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1001 &265462839
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1055002900}
+    m_Modifications:
+    - target: {fileID: 4699594574985843100, guid: 431afcd534b822648aa182fec3d89564, type: 3}
+      propertyPath: m_Name
+      value: left_quest2_controller_world
+      objectReference: {fileID: 0}
+    - target: {fileID: 7049771786996246623, guid: 431afcd534b822648aa182fec3d89564, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7049771786996246623, guid: 431afcd534b822648aa182fec3d89564, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7049771786996246623, guid: 431afcd534b822648aa182fec3d89564, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7049771786996246623, guid: 431afcd534b822648aa182fec3d89564, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7049771786996246623, guid: 431afcd534b822648aa182fec3d89564, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7049771786996246623, guid: 431afcd534b822648aa182fec3d89564, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7049771786996246623, guid: 431afcd534b822648aa182fec3d89564, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7049771786996246623, guid: 431afcd534b822648aa182fec3d89564, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7049771786996246623, guid: 431afcd534b822648aa182fec3d89564, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7049771786996246623, guid: 431afcd534b822648aa182fec3d89564, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 431afcd534b822648aa182fec3d89564, type: 3}
 --- !u!1 &270062131 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7434942176541873901, guid: 68f9e69c4c3af3f469c1dd13e51f0909, type: 3}
@@ -1748,7 +1815,7 @@ MonoBehaviour:
   selectPromptFormat: "Vybran\xE1: {0}\nStla\u010D A pre potvrdenie"
   confirmPromptFormat: "Potvrdi\u0165: {0}?\nStla\u010D A znova"
   manager: {fileID: 1531610837}
-  arrowPrefab: {fileID: 919132149155446097, guid: c51d7a5b18efc8942baa53b5cfab4281, type: 3}
+  arrowPrefab: {fileID: 919132149155446097, guid: 800ada593d20d6440bcb03e04ab29001, type: 3}
   compareTaskUI: {fileID: 1091322773}
   sectionManager: {fileID: 1270596632}
   hexColorA: '#f1a340'
@@ -2812,6 +2879,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4088110610454198647, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5033801203051696737, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       propertyPath: m_Enabled
       value: 0
@@ -2820,12 +2891,46 @@ PrefabInstance:
       propertyPath: m_SmoothMotionEnabled
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 6499517531677593257, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6528530117482412838, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6528530117482412838, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6528530117482412838, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8366379412631108205, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8366379412631108205, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8366379412631108205, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 8366379412631108205, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
+      insertIndex: 0
+      addedObject: {fileID: 653657031}
     - targetCorrespondingSourceObject: {fileID: 1670256625, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       insertIndex: -1
       addedObject: {fileID: 576443639}
+    - targetCorrespondingSourceObject: {fileID: 6528530117482412838, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
+      insertIndex: 0
+      addedObject: {fileID: 77782562}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 202364687, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       insertIndex: -1
@@ -3112,7 +3217,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 50}
+  m_SizeDelta: {x: 110, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &571341733
 MonoBehaviour:
@@ -3161,8 +3266,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 5
-  m_fontSizeBase: 5
+  m_fontSize: 4.8
+  m_fontSizeBase: 4.8
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -3326,7 +3431,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 2
   m_TargetDisplay: 0
 --- !u!1 &593019327
 GameObject:
@@ -3445,6 +3550,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -6978341840899038877, guid: f3c84a0f68432014180f4ad8a89be63b, type: 3}
   m_PrefabInstance: {fileID: 1309566212}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &653657031 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7049771786996246623, guid: 431afcd534b822648aa182fec3d89564, type: 3}
+  m_PrefabInstance: {fileID: 265462839}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &676484167 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5335483965325760359, guid: f3c84a0f68432014180f4ad8a89be63b, type: 3}
@@ -3529,6 +3639,11 @@ MonoBehaviour:
   maxColor: {r: 0, g: 0, b: 0.45, a: 1}
   buildingRenderers: []
   transparentBar: {fileID: 878878801}
+--- !u!1 &708986475 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4073260790672001023, guid: bdac33d8bf9477b4e818d815bbbd2f98, type: 3}
+  m_PrefabInstance: {fileID: 1209845228}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &712044564 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -5409318252921027673, guid: f3c84a0f68432014180f4ad8a89be63b, type: 3}
@@ -4510,6 +4625,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -281679795536256080, guid: f3c84a0f68432014180f4ad8a89be63b, type: 3}
   m_PrefabInstance: {fileID: 1309566212}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &828448600 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2725793565270691582, guid: bdac33d8bf9477b4e818d815bbbd2f98, type: 3}
+  m_PrefabInstance: {fileID: 1209845228}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &838891287 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4450337230127135164, guid: 68f9e69c4c3af3f469c1dd13e51f0909, type: 3}
@@ -5236,6 +5356,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -320277978182732036, guid: f3c84a0f68432014180f4ad8a89be63b, type: 3}
   m_PrefabInstance: {fileID: 1309566212}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &1055002900 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8366379412631108205, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
+  m_PrefabInstance: {fileID: 484952705}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1091322773
 GameObject:
   m_ObjectHideFlags: 0
@@ -5367,6 +5492,63 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -7935851143823379100, guid: f3c84a0f68432014180f4ad8a89be63b, type: 3}
   m_PrefabInstance: {fileID: 1309566212}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1209845228
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1236668422}
+    m_Modifications:
+    - target: {fileID: 5699101792654021235, guid: bdac33d8bf9477b4e818d815bbbd2f98, type: 3}
+      propertyPath: m_Name
+      value: right_quest2_controller_world
+      objectReference: {fileID: 0}
+    - target: {fileID: 8630533244937560341, guid: bdac33d8bf9477b4e818d815bbbd2f98, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8630533244937560341, guid: bdac33d8bf9477b4e818d815bbbd2f98, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8630533244937560341, guid: bdac33d8bf9477b4e818d815bbbd2f98, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8630533244937560341, guid: bdac33d8bf9477b4e818d815bbbd2f98, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8630533244937560341, guid: bdac33d8bf9477b4e818d815bbbd2f98, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8630533244937560341, guid: bdac33d8bf9477b4e818d815bbbd2f98, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8630533244937560341, guid: bdac33d8bf9477b4e818d815bbbd2f98, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8630533244937560341, guid: bdac33d8bf9477b4e818d815bbbd2f98, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8630533244937560341, guid: bdac33d8bf9477b4e818d815bbbd2f98, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8630533244937560341, guid: bdac33d8bf9477b4e818d815bbbd2f98, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: bdac33d8bf9477b4e818d815bbbd2f98, type: 3}
 --- !u!1 &1221715688 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 9201157283121826028, guid: 68f9e69c4c3af3f469c1dd13e51f0909, type: 3}
@@ -5484,6 +5666,11 @@ MonoBehaviour:
   maxColor: {r: 0, g: 0, b: 0.45, a: 1}
   buildingRenderers: []
   transparentBar: {fileID: 0}
+--- !u!4 &1236668422 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6528530117482412838, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
+  m_PrefabInstance: {fileID: 484952705}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1237452315
 GameObject:
   m_ObjectHideFlags: 0
@@ -5702,6 +5889,7 @@ GameObject:
   - component: {fileID: 1270596631}
   - component: {fileID: 1270596632}
   - component: {fileID: 1270596633}
+  - component: {fileID: 1270596634}
   m_Layer: 0
   m_Name: Research_Tasks
   m_TagString: Untagged
@@ -5734,7 +5922,7 @@ MonoBehaviour:
   selectPromptFormat: "Vybran\xE1: {0}\nStla\u010D A pre potvrdenie"
   confirmPromptFormat: "Potvrdi\u0165: {0}?\nStla\u010D A znova"
   manager: {fileID: 1531610837}
-  arrowPrefab: {fileID: 919132149155446097, guid: c51d7a5b18efc8942baa53b5cfab4281, type: 3}
+  arrowPrefab: {fileID: 919132149155446097, guid: 800ada593d20d6440bcb03e04ab29001, type: 3}
   compareTaskUI: {fileID: 260223252}
   distanceTaskScript: {fileID: 386913948}
   hexColorA: '#f1a340'
@@ -5827,12 +6015,30 @@ MonoBehaviour:
   defaultBarColor: {r: 0.2, g: 0.7, b: 1, a: 0.9}
   generateConeBackdrop: 1
   backdropMaterial: {fileID: 2100000, guid: 226872db8d5fa674ea63b5a990e29c1e, type: 2}
+  showPercentageLines: 1
+  percentageLevels:
+  - 25
+  - 50
+  - 75
+  - 100
+  percentageLineMaterial: {fileID: 2100000, guid: 81ae3585299567d4ba2a15514b1841bd, type: 2}
+  percentageLineColor: {r: 1, g: 1, b: 1, a: 0.6}
+  percentageLineWidth: 0.0025
+  ringInwardOffset: 0.002
+  showPercentageLabels: 1
+  labelRepeatCount: 4
+  labelFontSize: 18
+  labelColor: {r: 1, g: 1, b: 1, a: 1}
+  labelFont: {fileID: 0}
   showConnectorLines: 1
   lineMaterial: {fileID: 2100000, guid: 81ae3585299567d4ba2a15514b1841bd, type: 2}
   lineColor: {r: 1, g: 1, b: 1, a: 1}
   lineStartWidth: 0.001
   farWidthPerMeter: 0.0012
   connectToTopOf3DBar: 1
+  lineHighlightColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  lineHighlightWidthMultiplier: 2.5
+  valueDepthOffsetMeters: 0.005
 --- !u!114 &1270596631
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5876,28 +6082,33 @@ MonoBehaviour:
   sectionIntroText: {fileID: 571341733}
   tutorialIntroText: "Vitajte v tutori\xE1li, kde si vysk\xFA\u0161ate ovl\xE1danie
     a jednotliv\xE9 zadania, ktor\xE9 sa v \u010Fal\u0161\xEDch sekci\xE1ch bud\xFA
-    testova\u0165.\n\nStla\u010Dte A na pravom ovl\xE1da\u010Di pre pokra\u010Dovanie"
+    testova\u0165.\n\n\n\n\n\n\nStla\u010Dte A na PRAVOM ovl\xE1da\u010Di pre pokra\u010Dovanie"
   section1IntroText: "Sekcia 1 - Z\xE1klad\nTeraz za\u010D\xEDna testovanie so zadaniami,
-    ktor\xE9 boli aj v tutori\xE1li\n\nStla\u010Dte A na pravom ovl\xE1da\u010Di
-    pre pokra\u010Dovanie"
+    ktor\xE9 boli aj v tutori\xE1li\nD\xE1ta zobrazuj\xFA:\nPo\u010Det obyvate\u013Eov
+    v katastr\xE1lnych \xFAzemiach\n100 % = \xFAzemie s najvy\u0161\u0161\xEDm po\u010Dtom
+    obyvate\u013Eov\n\n\n\nStla\u010Dte A na PRAVOM ovl\xE1da\u010Di pre pokra\u010Dovanie"
   section2IntroText: "Sekcia 2 - Vizu\xE1lna pom\xF4cka\nV tejto sekcii sa zmenil
-    vizu\xE1l ale zadania s\xFA rovnak\xE9\n\nStla\u010Dte A na pravom ovl\xE1da\u010Di
-    pre pokra\u010Dovanie"
+    vizu\xE1l ale zadania s\xFA rovnak\xE9\nD\xE1ta zobrazuj\xFA:\nObsaden\xE9 pracovn\xE9
+    miesta v katastr\xE1lnych \xFAzemiach.\n100 % = \xFAzemie s najvy\u0161\u0161\xEDm
+    po\u010Dtom miest.\n\n\nStla\u010Dte A na PRAVOM ovl\xE1da\u010Di pre pokra\u010Dovanie"
   section3IntroText: "Sekcia 3 - \u0160k\xE1lovanie\nV tejto sekcii je teraz dostupn\xE1
     mo\u017Enos\u0165 \u0161k\xE1lova\u0165 grafy, samotn\xE9 zadania s\xFA v\u0161ak
-    rovnak\xE9\n\nStla\u010Dte A na pravom ovl\xE1da\u010Di pre pokra\u010Dovanie"
+    rovnak\xE9\nD\xE1ta zobrazuj\xFA:\nPo\u010Det vysoko\u0161kolsky vzdelan\xFDch
+    \u013Eud\xED v katastraln\xFDch \xFAzemiach\n100 % = \xFAzemie s najvy\u0161\u0161\xEDm
+    po\u010Dtom vysoko\u0161kolsky vzdelan\xFDch \u013Eud\xED\n\nStla\u010Dte A na
+    PRAVOM ovl\xE1da\u010Di pre pokra\u010Dovanie"
   tutorialTask1Text: "Zadanie 1 - Odhad hodnoty grafu\nPosu\u0148te PRAV\xDD joystick
     NAHOR alebo NADOL aby sa zmenila odhadovan\xE1 percentu\xE1lna hodnota. Na potvrdenie
-    v\xFDberu je potrebn\xE9 stla\u010Di\u0165 A.\n\nStla\u010Dte A na pravom ovl\xE1da\u010Di
-    pre pokra\u010Dovanie"
+    v\xFDberu je potrebn\xE9 stla\u010Di\u0165 A.\n\n\n\n\n\nStla\u010Dte A na PRAVOM
+    ovl\xE1da\u010Di pre pokra\u010Dovanie"
   tutorialTask2Text: "Zadanie 2 - Porovnanie hodn\xF4t 2 grafov\nPosu\u0148te PRAV\xDD
     joystick DOPRAVA alebo DO\u013DAVA pre v\xFDber grafu, ktor\xFD m\xE1 z dvojice
     vy\u0161\u0161iu hodnotu. Na potvrdenie v\xFDberu je potrebn\xE9 stla\u010Di\u0165
-    A.\n\nStla\u010Dte A na pravom ovl\xE1da\u010Di pre pokra\u010Dovanie"
+    A.\n\n\n\n\n\nStla\u010Dte A na PRAVOM ovl\xE1da\u010Di pre pokra\u010Dovanie"
   tutorialTask3Text: "Zadanie 3 - Porovnanie vzdialenost\xED 2 grafov\nPosu\u0148te
     PRAV\xDD joystick DOPRAVA alebo DO\u013DAVA pre v\xFDber grafu, ktor\xFD je z
     dvojice bli\u017E\u0161ie k v\xE1m. Na potvrdenie v\xFDberu je potrebn\xE9 stla\u010Di\u0165
-    A.\n\nStla\u010Dte A na pravom ovl\xE1da\u010Di pre pokra\u010Dovanie"
+    A.\n\n\n\n\n\nStla\u010Dte A na PRAVOM ovl\xE1da\u010Di pre pokra\u010Dovanie"
   leftConfirmButton: {fileID: 0}
   rightConfirmButton: {fileID: 5134244229257931194, guid: c348712bda248c246b8c49b3db54643f, type: 3}
   barManager: {fileID: 1531610837}
@@ -5919,6 +6130,26 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VRStudyLogger
   assetsSubfolder: Results
   participantID: 
+--- !u!114 &1270596634
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1270596627}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8335f0795066dff4b817f315610293ab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VRControllerHighlighter
+  rightButtonA: {fileID: 708986475}
+  rightButtonB: {fileID: 828448600}
+  rightJoystick: {fileID: 1773503561}
+  leftButtonX: {fileID: 0}
+  leftJoystick: {fileID: 2013294097}
+  pulseEffect: 1
+  pulseSpeed: 4
+  pulseAmount: 0.15
 --- !u!1 &1277605869
 GameObject:
   m_ObjectHideFlags: 0
@@ -5969,12 +6200,14 @@ MonoBehaviour:
   confirmPromptText: {fileID: 1317173021}
   confirmPromptMessage: "Potvrdi\u0165 hodnotu?\nStla\u010D A znova"
   manager: {fileID: 1531610837}
-  arrowPrefab: {fileID: 919132149155446097, guid: c51d7a5b18efc8942baa53b5cfab4281, type: 3}
+  arrowPrefab: {fileID: 919132149155446097, guid: 800ada593d20d6440bcb03e04ab29001, type: 3}
   comparisonTaskScript: {fileID: 1270596628}
   guessValueText: {fileID: 1594324451}
   guessTaskUI: {fileID: 904964361}
   rightJoystickInput: {fileID: -8198699208435500284, guid: c348712bda248c246b8c49b3db54643f, type: 3}
-  changeSpeed: 30
+  joystickThreshold: 0.85
+  stepInterval: 0.25
+  smallStepsBeforeBigJump: 5
   rightConfirmAction: {fileID: 5134244229257931194, guid: c348712bda248c246b8c49b3db54643f, type: 3}
   arrowHeightOffset: 850
   tutorialDistricts:
@@ -8453,8 +8686,8 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 8249821}
   - {fileID: 1758394036}
+  - {fileID: 8249821}
   m_Father: {fileID: 593019331}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -8482,10 +8715,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Pomocou \u013Eav\xE9ho ovl\xE1da\u010Da stla\u010Dte tla\u010Didlo X alebo
-    Y, grafy sa zv\xFDraznia, \u010D\xEDm sa zpane mo\u017Enos\u0165 \u0161k\xE1lovania.\nZatla\u010Den\xEDm
-    joysticku nahor alebo nadol sa grafy zv\xE4\u010D\u0161ia alebo zmen\u0161ia.\nOp\xE4tovn\xFDm
-    stla\u010Den\xEDm X alebo Y sa \u0161k\xE1lovanie vypne."
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: 79459efec17a4d00a321bdcc27bbc385, type: 2}
@@ -9845,8 +10075,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 5}
-  m_SizeDelta: {x: 108, y: 48}
+  m_AnchoredPosition: {x: 0, y: 2}
+  m_SizeDelta: {x: 112, y: 55}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1758394037
 MonoBehaviour:
@@ -9911,6 +10141,11 @@ MonoBehaviour:
   maxColor: {r: 0, g: 0, b: 0.45, a: 1}
   buildingRenderers: []
   transparentBar: {fileID: 0}
+--- !u!1 &1773503561 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1690597837042978443, guid: bdac33d8bf9477b4e818d815bbbd2f98, type: 3}
+  m_PrefabInstance: {fileID: 1209845228}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1775085553
 GameObject:
   m_ObjectHideFlags: 0
@@ -9945,8 +10180,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 5}
-  m_SizeDelta: {x: 108, y: 48}
+  m_AnchoredPosition: {x: -2, y: -4}
+  m_SizeDelta: {x: 112, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1775085555
 MonoBehaviour:
@@ -10966,6 +11201,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2012681892}
   m_CullTransparentMesh: 1
+--- !u!1 &2013294097 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8583249384783690093, guid: 431afcd534b822648aa182fec3d89564, type: 3}
+  m_PrefabInstance: {fileID: 265462839}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &2019847107 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2776613078280612825, guid: f3c84a0f68432014180f4ad8a89be63b, type: 3}

@@ -99,6 +99,8 @@ public class VRBarScaleMode : MonoBehaviour
             currentScaleMultiplier = currentMultiplier;
             ApplyScaleToAllBars();
         }
+
+        
     }
 
     private void ToggleScaleMode()
@@ -130,11 +132,13 @@ public class VRBarScaleMode : MonoBehaviour
             }
 
             SetGreenHalo(true);
+            VRControllerHighlighter.Instance?.HighlightControls(leftStick: true, leftX: true);
             Debug.Log("[SCALE MODE] ON - Push joystick up/down to scale bars.");
         }
         else
         {
             SetGreenHalo(false);
+            VRControllerHighlighter.Instance?.ClearAllHighlights();
             Debug.Log($"[SCALE MODE] OFF - Saved bar height multiplier: {currentMultiplier:F2}x");
 
             if (isMiniTutorial && hasScaledUp && hasScaledDown)
@@ -147,7 +151,6 @@ public class VRBarScaleMode : MonoBehaviour
 
     private void ApplyScaleToAllBars()
     {
-        // Scale main data bars
         foreach (BarData bar in barManager.allBars)
         {
             if (bar == null || !baseHeightsZ.ContainsKey(bar)) continue;
@@ -155,21 +158,9 @@ public class VRBarScaleMode : MonoBehaviour
             Vector3 scale = bar.transform.localScale;
             scale.z = baseHeightsZ[bar] * currentMultiplier;
             bar.transform.localScale = scale;
-        }
 
-        // Scale semitransparent max-value indicator bars
-        foreach (var pair in baseIndicatorHeights)
-        {
-            Transform indicator = pair.Key;
-            if (indicator == null) continue;
-
-            Vector3 scale = indicator.localScale;
-            if (scaleIndicatorsOnZ)
-                scale.z = pair.Value * currentMultiplier;
-            else
-                scale.y = pair.Value * currentMultiplier;
-
-            indicator.localScale = scale;
+            // Resize AND snap the semi-transparent bar onto the new top of this bar
+            bar.SyncTransparentBar(currentMultiplier);
         }
     }
 
@@ -203,6 +194,7 @@ public class VRBarScaleMode : MonoBehaviour
         hasScaledDown = false;
         onMiniTutorialFinished = onCompleteCallback;
         allowScaling = true;
+        VRControllerHighlighter.Instance?.HighlightControls(leftX: true);
     }
 
     public void ResetScaleToDefault()
@@ -214,16 +206,19 @@ public class VRBarScaleMode : MonoBehaviour
         currentMultiplier = 1.0f;
         currentScaleMultiplier = 1.0f;
 
-        // Restore semitransparent indicator bars back to their original 1.0x height
-        foreach (var pair in baseIndicatorHeights)
+        if (barManager != null && barManager.allBars != null)
         {
-            Transform indicator = pair.Key;
-            if (indicator == null) continue;
-
-            Vector3 scale = indicator.localScale;
-            if (scaleIndicatorsOnZ) scale.z = pair.Value;
-            else scale.y = pair.Value;
-            indicator.localScale = scale;
+            foreach (BarData bar in barManager.allBars)
+            {
+                if (bar == null) continue;
+                if (baseHeightsZ.ContainsKey(bar))
+                {
+                    Vector3 scale = bar.transform.localScale;
+                    scale.z = baseHeightsZ[bar];
+                    bar.transform.localScale = scale;
+                }
+                bar.SyncTransparentBar(1.0f);
+            }
         }
 
         // Clear saved data-bar heights so Section 3 snapshots Dataset 3's fresh heights

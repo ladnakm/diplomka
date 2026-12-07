@@ -13,7 +13,7 @@ public class VRValueGuessTask : MonoBehaviour
     [Header("Double Confirmation UI")]
     public GameObject confirmPromptUI;
     public TextMeshProUGUI confirmPromptText;
-    public string confirmPromptMessage = "Potvrdi hodnotu?\nStlaè A znova";
+    public string confirmPromptMessage = "Potvrdiï¿½ hodnotu?\nStlaï¿½ A znova";
     private bool isWaitingForConfirm = false;
     private bool isTaskActive = false;
 
@@ -31,7 +31,15 @@ public class VRValueGuessTask : MonoBehaviour
     [Header("VR Input - Movement")]
 
     public InputActionReference rightJoystickInput; 
-    public float changeSpeed = 30f; 
+
+    [Header("VR Input - Incremental Guess")]
+    public float joystickThreshold = 0.85f;     // Must push joystick almost all the way up/down
+    public float stepInterval = 0.25f;          // Seconds between each step while held
+    public int smallStepsBeforeBigJump = 5;     // Switch to +5 / -5 after this many steps of 1
+
+    private float nextStepTime = 0f;
+    private int consecutiveSteps = 0;
+    private int lastInputDirection = 0;         // 1 = Up, -1 = Down, 0 = Neutral
 
     [Header("VR Input - Confirm (A)")]
 
@@ -71,22 +79,52 @@ public class VRValueGuessTask : MonoBehaviour
 
     void Update()
     {
-        if (!isTaskActive || VRBarScaleMode.isScalingModeActive || Time.frameCount == ignoreInputFrame) return;
+        if (!isTaskActive) return;
+
+        if (VRBarScaleMode.isScalingModeActive)
+        {
+            UpdateArrowPosition(); // Keeps arrows locked to the top of the bars while scaling
+            return;
+        }
         if (rightJoystickInput == null || rightJoystickInput.action == null || rightConfirmAction == null || rightConfirmAction.action == null) return;
 
-        // 1. Right Joystick Up/Down to adjust guess
+        // 1. Right Joystick Full Push Up/Down (Incremental: 1 -> 5)
         float verticalInput = rightJoystickInput.action.ReadValue<Vector2>().y;
-        if (Mathf.Abs(verticalInput) > 0.1f)
+        int direction = 0;
+        if (verticalInput >= joystickThreshold) direction = 1;
+        else if (verticalInput <= -joystickThreshold) direction = -1;
+
+        if (direction != 0)
         {
-            if (isWaitingForConfirm)
+            // Fresh push or reversed direction: trigger immediately starting at +1/-1
+            if (direction != lastInputDirection)
             {
-                isWaitingForConfirm = false;
-                if (confirmPromptUI != null) confirmPromptUI.SetActive(false);
+                lastInputDirection = direction;
+                consecutiveSteps = 0;
+                nextStepTime = Time.time;
             }
 
-            currentGuess += verticalInput * changeSpeed * Time.deltaTime;
-            currentGuess = Mathf.Clamp(currentGuess, 0f, 100f);
-            UpdateUI();
+            if (Time.time >= nextStepTime)
+            {
+                if (isWaitingForConfirm)
+                {
+                    isWaitingForConfirm = false;
+                    if (confirmPromptUI != null) confirmPromptUI.SetActive(false);
+                }
+
+                int stepAmount = (consecutiveSteps < smallStepsBeforeBigJump) ? 1 : 5;
+                currentGuess = Mathf.Clamp(Mathf.Round(currentGuess) + (direction * stepAmount), 0f, 100f);
+                UpdateUI();
+
+                consecutiveSteps++;
+                nextStepTime = Time.time + stepInterval;
+            }
+        }
+        else
+        {
+            // Joystick released: reset back to steps of 1
+            lastInputDirection = 0;
+            consecutiveSteps = 0;
         }
 
         // 2. Right Primary (A) Double Confirmation
@@ -110,6 +148,8 @@ public class VRValueGuessTask : MonoBehaviour
     public void ShowCurrentTask()
     {
         isWaitingForConfirm = false;
+        lastInputDirection = 0;
+        consecutiveSteps = 0;
         if (confirmPromptUI != null) confirmPromptUI.SetActive(false);
 
         if (currentTaskIndex >= districtsToGuess.Count)
@@ -142,6 +182,7 @@ public class VRValueGuessTask : MonoBehaviour
         }
 
         taskStartTime = Time.time;
+        VRControllerHighlighter.Instance?.HighlightControls(rightStick: true, rightA: true);
     }
 
     public void ConfirmGuess()
