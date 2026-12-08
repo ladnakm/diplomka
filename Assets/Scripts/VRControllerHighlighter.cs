@@ -21,6 +21,8 @@ public class VRControllerHighlighter : MonoBehaviour
 
     private readonly Dictionary<GameObject, Vector3> baseScales = new Dictionary<GameObject, Vector3>();
     private GameObject[] allHighlights;
+    private bool persistentLeftX = false;
+    private bool savedRightA, savedRightB, savedRightStick, savedLeftStick;
 
     void Awake()
     {
@@ -58,15 +60,48 @@ public class VRControllerHighlighter : MonoBehaviour
         bool rightStick = false,
         bool leftStick = false)
     {
+        // Remember current task highlights so exiting Scale Mode can restore them
+        savedRightA = rightA;
+        savedRightB = rightB;
+        savedRightStick = rightStick;
+        savedLeftStick = leftStick;
+
         SetHighlight(rightButtonA, rightA);
         SetHighlight(rightButtonB, rightB);
-        SetHighlight(leftButtonX, leftX);
+        SetHighlight(leftButtonX, leftX || persistentLeftX);
         SetHighlight(rightJoystick, rightStick);
         SetHighlight(leftJoystick, leftStick);
     }
 
+    public void SetPersistentLeftX(bool active)
+    {
+        persistentLeftX = active;
+        if (active) SetHighlight(leftButtonX, true);
+    }
+
+    public void EnterScalingHighlight()
+    {
+        // Hide all right-controller highlights; show only Left X + Left Joystick
+        SetHighlight(rightButtonA, false);
+        SetHighlight(rightButtonB, false);
+        SetHighlight(rightJoystick, false);
+        SetHighlight(leftButtonX, true);
+        SetHighlight(leftJoystick, true);
+    }
+
+    public void ExitScalingHighlight()
+    {
+        // Restore whatever the current task was highlighting (+ persistent Left X)
+        SetHighlight(rightButtonA, savedRightA);
+        SetHighlight(rightButtonB, savedRightB);
+        SetHighlight(rightJoystick, savedRightStick);
+        SetHighlight(leftJoystick, savedLeftStick);
+        SetHighlight(leftButtonX, persistentLeftX);
+    }
+
     public void ClearAllHighlights()
     {
+        persistentLeftX = false;
         HighlightControls();
     }
 

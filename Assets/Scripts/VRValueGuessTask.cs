@@ -80,6 +80,7 @@ public class VRValueGuessTask : MonoBehaviour
     void Update()
     {
         if (!isTaskActive) return;
+        if (Time.frameCount == ignoreInputFrame) return;
 
         if (VRBarScaleMode.isScalingModeActive)
         {
@@ -148,6 +149,7 @@ public class VRValueGuessTask : MonoBehaviour
     public void ShowCurrentTask()
     {
         isWaitingForConfirm = false;
+        ignoreInputFrame = Time.frameCount;
         lastInputDirection = 0;
         consecutiveSteps = 0;
         if (confirmPromptUI != null) confirmPromptUI.SetActive(false);

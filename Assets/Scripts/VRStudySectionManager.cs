@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using TMPro;
+using System.Collections.Generic;
 
 public class VRStudySectionManager : MonoBehaviour
 {
@@ -50,6 +51,19 @@ public class VRStudySectionManager : MonoBehaviour
 
     [Header("Section 1 Building Color")]
     public Color neutralGreyColor = new Color(0.6f, 0.6f, 0.6f, 1f);
+
+    [Header("Section 1 Qualitative Area Colors")]
+    public Color[] qualitativeAreaColors = new Color[]
+    {
+        new Color(0.40f, 0.76f, 0.65f, 1f), // Teal
+        new Color(0.99f, 0.55f, 0.38f, 1f), // Coral
+        new Color(0.55f, 0.63f, 0.80f, 1f), // Periwinkle
+        new Color(0.91f, 0.54f, 0.76f, 1f), // Pink
+        new Color(0.65f, 0.85f, 0.33f, 1f), // Lime
+        new Color(1.00f, 0.85f, 0.18f, 1f), // Yellow
+        new Color(0.90f, 0.77f, 0.58f, 1f), // Sand
+        new Color(0.70f, 0.70f, 0.70f, 1f)  // Light Grey
+    };
 
     [Header("Status (Read-Only)")]
     public int currentSection = 0; // 0 = Tutorial, 1, 2, 3
@@ -127,15 +141,20 @@ public class VRStudySectionManager : MonoBehaviour
             barManager.LoadDataset(datasetToLoad);
         }
 
-        // 2. Building Colors (Grey in Tutorial & Section 1; Data-colored in Sections 2 & 3)
+        // 2. Building Colors (Neighbor-aware qualitative in Section 1; Data-colored in Sections 2 & 3)
         bool useDataColors = (currentSection >= 2);
         if (barManager != null && barManager.allBars != null)
         {
-            foreach (BarData bar in barManager.allBars)
+            if (currentSection == 1 && qualitativeAreaColors != null && qualitativeAreaColors.Length > 0)
             {
-                if (bar != null)
+                AssignNeighborAwareColors(barManager.allBars);
+            }
+            else
+            {
+                foreach (BarData bar in barManager.allBars)
                 {
-                    bar.SetBuildingColorMode(useDataColors, neutralGreyColor);
+                    if (bar != null)
+                        bar.SetBuildingColorMode(useDataColors, neutralGreyColor);
                 }
             }
         }
@@ -172,6 +191,7 @@ public class VRStudySectionManager : MonoBehaviour
     private void BeginCurrentSectionTasks()
     {
         waitingForSectionIntroConfirm = false;
+        VRControllerHighlighter.Instance?.SetPersistentLeftX(currentSection == 3);
 
         if (sectionIntroCanvas != null)
             sectionIntroCanvas.SetActive(false);
@@ -240,10 +260,12 @@ public class VRStudySectionManager : MonoBehaviour
         if (scaleTutorialCanvas != null)
             scaleTutorialCanvas.SetActive(true);
         if (proceedToSection3Prompt != null)
-            proceedToSection3Prompt.SetActive(true);
+            proceedToSection3Prompt.SetActive(false); // Hidden until scaling is completed
 
         if (scaleModeScript != null)
             scaleModeScript.StartMiniTutorial(OnScaleMiniTutorialComplete);
+
+        VRControllerHighlighter.Instance?.HighlightControls(leftX: true, leftStick: true);
 
         miniTutorialStartTime = Time.time;
     }
@@ -299,6 +321,59 @@ public class VRStudySectionManager : MonoBehaviour
             scaleModeScript.ResetScaleToDefault();
 
         StartSection(3);
+    }
+
+    private void AssignNeighborAwareColors(List<BarData> bars)
+    {
+        int count = bars.Count;
+        int paletteSize = qualitativeAreaColors.Length;
+        int[] assignedColorIndex = new int[count];
+        for (int i = 0; i < count; i++) assignedColorIndex[i] = -1;
+
+        // Check up to 6 nearest neighbors (keep this smaller than your palette size)
+        int neighborsToCheck = Mathf.Min(6, paletteSize - 1);
+
+        for (int i = 0; i < count; i++)
+        {
+            if (bars[i] == null) continue;
+
+            // Find all already-colored bars and sort them by XZ distance to bar i
+            List<int> coloredOthers = new List<int>();
+            for (int j = 0; j < i; j++)
+            {
+                if (bars[j] != null) coloredOthers.Add(j);
+            }
+
+            Vector3 posI = bars[i].transform.position;
+            coloredOthers.Sort((a, b) =>
+            {
+                float distA = Vector2.SqrMagnitude(new Vector2(bars[a].transform.position.x - posI.x, bars[a].transform.position.z - posI.z));
+                float distB = Vector2.SqrMagnitude(new Vector2(bars[b].transform.position.x - posI.x, bars[b].transform.position.z - posI.z));
+                return distA.CompareTo(distB);
+            });
+
+            // Mark colors used by the closest neighbors as forbidden
+            HashSet<int> usedByNeighbors = new HashSet<int>();
+            int limit = Mathf.Min(neighborsToCheck, coloredOthers.Count);
+            for (int n = 0; n < limit; n++)
+            {
+                usedByNeighbors.Add(assignedColorIndex[coloredOthers[n]]);
+            }
+
+            // Pick the first color in the palette not used by any close neighbor
+            int chosenColor = 0;
+            for (int c = 0; c < paletteSize; c++)
+            {
+                if (!usedByNeighbors.Contains(c))
+                {
+                    chosenColor = c;
+                    break;
+                }
+            }
+
+            assignedColorIndex[i] = chosenColor;
+            bars[i].SetBuildingColorMode(false, qualitativeAreaColors[chosenColor]);
+        }
     }
 
 }

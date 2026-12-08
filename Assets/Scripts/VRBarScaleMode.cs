@@ -132,19 +132,28 @@ public class VRBarScaleMode : MonoBehaviour
             }
 
             SetGreenHalo(true);
-            VRControllerHighlighter.Instance?.HighlightControls(leftStick: true, leftX: true);
+            VRControllerHighlighter.Instance?.EnterScalingHighlight();
             Debug.Log("[SCALE MODE] ON - Push joystick up/down to scale bars.");
         }
         else
         {
             SetGreenHalo(false);
-            VRControllerHighlighter.Instance?.ClearAllHighlights();
             Debug.Log($"[SCALE MODE] OFF - Saved bar height multiplier: {currentMultiplier:F2}x");
 
             if (isMiniTutorial && hasScaledUp && hasScaledDown)
             {
                 isMiniTutorial = false;
-                onMiniTutorialFinished?.Invoke();
+                onMiniTutorialFinished?.Invoke(); // Triggers OnScaleMiniTutorialComplete -> highlights Right A
+            }
+            else if (isMiniTutorial)
+            {
+                // Still in mini-tutorial (user hasn't scaled both up and down yet)
+                VRControllerHighlighter.Instance?.HighlightControls(leftX: true, leftStick: true);
+            }
+            else
+            {
+                // Section 3: restore right-controller task highlights + keep Left X lit
+                VRControllerHighlighter.Instance?.ExitScalingHighlight();
             }
         }
     }
