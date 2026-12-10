@@ -19,6 +19,7 @@ public class VRStudyLogger : MonoBehaviour
     private float totalTimeWithoutTutorials = 0f;
     private List<string> csvRows = new List<string>();
 
+
     void Awake()
     {
         if (Instance == null) Instance = this;
@@ -92,24 +93,24 @@ public class VRStudyLogger : MonoBehaviour
 
         // Save to Assets/<assetsSubfolder> in Editor (falls back to persistentDataPath on Quest APK builds)
         string folderPath;
-#if UNITY_EDITOR
-        folderPath = Path.Combine(Application.dataPath, assetsSubfolder);
-#else
-        folderPath = Path.Combine(Application.persistentDataPath, assetsSubfolder);
-#endif
+        #if UNITY_EDITOR
+                folderPath = Path.Combine(Application.dataPath, assetsSubfolder);
+        #else
+                folderPath = Path.Combine(Application.persistentDataPath, assetsSubfolder);
+        #endif
 
-        if (!Directory.Exists(folderPath))
-        {
-            Directory.CreateDirectory(folderPath);
-        }
+                if (!Directory.Exists(folderPath))
+                {
+                    Directory.CreateDirectory(folderPath);
+                }
 
-        string filePath = Path.Combine(folderPath, $"{participantID}.csv");
-        File.WriteAllText(filePath, sb.ToString(), Encoding.UTF8);
+                string filePath = Path.Combine(folderPath, $"{participantID}.csv");
+                File.WriteAllText(filePath, sb.ToString(), Encoding.UTF8);
 
-        Debug.Log($"[LOGGER] Saved study results to: {filePath}");
+                Debug.Log($"[LOGGER] Saved study results to: {filePath}");
 
-#if UNITY_EDITOR
-        UnityEditor.AssetDatabase.Refresh(); // Immediately shows the new CSV inside Unity's Project window
-#endif
+        #if UNITY_EDITOR
+                UnityEditor.AssetDatabase.Refresh(); // Immediately shows the new CSV inside Unity's Project window
+        #endif
     }
 }

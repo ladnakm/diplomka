@@ -34,7 +34,8 @@ public class VRStudySectionManager : MonoBehaviour
 
     private bool waitingForTaskIntroConfirm = false;
     private System.Action pendingTaskStartCallback;
-    private int ignoreConfirmFrame = -1; // Prevents a single A/X press from skipping two screens in the same frame
+    private int ignoreConfirmFrame = -1; 
+    private bool section1Completed = false;
 
     private bool waitingForSectionIntroConfirm = false;
 
@@ -230,10 +231,16 @@ public class VRStudySectionManager : MonoBehaviour
         VRControllerHighlighter.Instance?.HighlightControls(rightA: true);
     }
 
-    // Called automatically by VRDistanceTask when Task 3 finishes
+
     public void OnSectionComplete()
     {
         Debug.Log($"========== COMPLETED SECTION {currentSection} ==========");
+
+        if (currentSection >= 1)
+        {
+            section1Completed = true;
+            if (VRStudyLogger.Instance != null) VRStudyLogger.Instance.ExportCSV();
+        }
 
         if (currentSection == 2)
         {
@@ -247,8 +254,15 @@ public class VRStudySectionManager : MonoBehaviour
         {
             Debug.Log("========== ALL SECTIONS COMPLETE! STUDY FINISHED ==========");
             if (scaleModeScript != null) scaleModeScript.allowScaling = false;
-            VRControllerHighlighter.Instance?.HighlightControls(rightA: true);
-            if (VRStudyLogger.Instance != null) VRStudyLogger.Instance.ExportCSV();
+            VRControllerHighlighter.Instance?.ClearAllHighlights();
+        }
+    }
+
+    void OnApplicationQuit()
+    {
+        if (section1Completed && VRStudyLogger.Instance != null)
+        {
+            VRStudyLogger.Instance.ExportCSV();
         }
     }
 
