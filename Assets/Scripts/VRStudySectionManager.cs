@@ -23,6 +23,8 @@ public class VRStudySectionManager : MonoBehaviour
     public string section2IntroText = "Section 2\nBuildings now match the bar colors.\n\nPress A / X to begin.";
     [TextArea(3, 6)]
     public string section3IntroText = "Section 3\nYou can now press B / Y anytime to scale bar heights.\n\nPress A / X to begin.";
+    [TextArea(3, 6)]
+    public string studyFinishedText = "Testovanie je ukonËenÈ.\nœakujeme za vaöu ˙Ëasù!\n\nMÙûete si zloûiù VR okuliare.";
 
     [Header("Tutorial Per-Task Explanations")]
     [TextArea(3, 6)]
@@ -255,6 +257,11 @@ public class VRStudySectionManager : MonoBehaviour
             Debug.Log("========== ALL SECTIONS COMPLETE! STUDY FINISHED ==========");
             if (scaleModeScript != null) scaleModeScript.allowScaling = false;
             VRControllerHighlighter.Instance?.ClearAllHighlights();
+
+            if (sectionIntroText != null)
+                sectionIntroText.text = studyFinishedText;
+            if (sectionIntroCanvas != null)
+                sectionIntroCanvas.SetActive(true);
         }
     }
 

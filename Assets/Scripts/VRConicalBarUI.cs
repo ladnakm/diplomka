@@ -35,7 +35,15 @@ public class VRConicalBarUI : MonoBehaviour
     public Material percentageLineMaterial;          // Assign a URP Unlit (Transparent) material
     public Color percentageLineColor = new Color(1f, 1f, 1f, 0.6f);
     public float percentageLineWidth = 0.0025f;      // Thickness in meters (2.5 mm)
+
+    public bool showMinorRings = true;
+    public float minorRingStep = 5f;                 // Draws a ring every 5%
+    public float minorLineWidth = 0.001f;            // Thinner than major lines (1 mm vs 2.5 mm)
+    public Color minorLineColor = new Color(1f, 1f, 1f, 0.25f);
+
     public float ringInwardOffset = 0.002f;          // Keeps rings slightly in front of the backdrop
+
+
 
     public bool showPercentageLabels = true;
     public int labelRepeatCount = 4;            // 4 = every 90 degrees around the cone
@@ -315,48 +323,76 @@ public class VRConicalBarUI : MonoBehaviour
         int segments = 72;
         float tiltRad = coneTiltAngle * Mathf.Deg2Rad;
 
+        // 1. Draw major rings (25%, 50%, 75%, 100%) with labels
         foreach (float pct in percentageLevels)
         {
-            float normalized = Mathf.Clamp01(pct / maxPercentage);
-            float slopeDist = maxBarHeightMeters * normalized;
+            DrawRing(ringsParent.transform, center, segments, tiltRad, pct, percentageLineWidth, percentageLineColor, showPercentageLabels);
+        }
 
-            float ringRadius = (bottomRadius - ringInwardOffset) + Mathf.Sin(tiltRad) * slopeDist;
-            float ringY = center.y + Mathf.Cos(tiltRad) * slopeDist;
-
-            GameObject ringObj = new GameObject($"Ring_{pct}pct");
-            ringObj.transform.SetParent(ringsParent.transform, false);
-
-            LineRenderer lr = ringObj.AddComponent<LineRenderer>();
-            lr.useWorldSpace = true;
-            lr.loop = true;
-            lr.positionCount = segments;
-            lr.startWidth = percentageLineWidth;
-            lr.endWidth = percentageLineWidth;
-            lr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-            lr.receiveShadows = false;
-
-            lr.material = percentageLineMaterial != null
-                ? percentageLineMaterial
-                : new Material(Shader.Find("Universal Render Pipeline/Unlit"));
-
-            lr.startColor = percentageLineColor;
-            lr.endColor = percentageLineColor;
-
-            for (int i = 0; i < segments; i++)
+        // 2. Draw thinner minor rings every 5%, skipping any that overlap a major ring
+        if (showMinorRings && minorRingStep > 0f)
+        {
+            for (float pct = minorRingStep; pct <= maxPercentage + 0.001f; pct += minorRingStep)
             {
-                float angle = (i / (float)segments) * Mathf.PI * 2f;
-                Vector3 pos = new Vector3(
-                    center.x + Mathf.Sin(angle) * ringRadius,
-                    ringY,
-                    center.z + Mathf.Cos(angle) * ringRadius
-                );
-                lr.SetPosition(i, pos);
-            }
+                bool isMajor = false;
+                foreach (float majorPct in percentageLevels)
+                {
+                    if (Mathf.Approximately(pct, majorPct))
+                    {
+                        isMajor = true;
+                        break;
+                    }
+                }
 
-            if (showPercentageLabels && worldSpaceCanvas != null && labelRepeatCount > 0)
-            {
-                CreateRingLabels(center, ringRadius, ringY, pct);
+                if (!isMajor)
+                {
+                    DrawRing(ringsParent.transform, center, segments, tiltRad, pct, minorLineWidth, minorLineColor, false);
+                }
             }
+        }
+    }
+
+    private void DrawRing(Transform parent, Vector3 center, int segments, float tiltRad, float pct, float width, Color color, bool addLabels)
+    {
+        float normalized = Mathf.Clamp01(pct / maxPercentage);
+        float slopeDist = maxBarHeightMeters * normalized;
+
+        float ringRadius = (bottomRadius - ringInwardOffset) + Mathf.Sin(tiltRad) * slopeDist;
+        float ringY = center.y + Mathf.Cos(tiltRad) * slopeDist;
+
+        GameObject ringObj = new GameObject($"Ring_{pct}pct");
+        ringObj.transform.SetParent(parent, false);
+
+        LineRenderer lr = ringObj.AddComponent<LineRenderer>();
+        lr.useWorldSpace = true;
+        lr.loop = true;
+        lr.positionCount = segments;
+        lr.startWidth = width;
+        lr.endWidth = width;
+        lr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+        lr.receiveShadows = false;
+
+        lr.material = percentageLineMaterial != null
+            ? percentageLineMaterial
+            : new Material(Shader.Find("Universal Render Pipeline/Unlit"));
+
+        lr.startColor = color;
+        lr.endColor = color;
+
+        for (int i = 0; i < segments; i++)
+        {
+            float angle = (i / (float)segments) * Mathf.PI * 2f;
+            Vector3 pos = new Vector3(
+                center.x + Mathf.Sin(angle) * ringRadius,
+                ringY,
+                center.z + Mathf.Cos(angle) * ringRadius
+            );
+            lr.SetPosition(i, pos);
+        }
+
+        if (addLabels && worldSpaceCanvas != null && labelRepeatCount > 0)
+        {
+            CreateRingLabels(center, ringRadius, ringY, pct);
         }
     }
 

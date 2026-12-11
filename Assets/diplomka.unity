@@ -315,7 +315,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\n\n\n\n\n\n\n\nPre pokra\u010Dovanie stla\u010Dte A "
+  m_text: "\n\n\n\n\n\n\n\nPro pokra\u010Dov\xE1n\xED stiskn\u011Bte A "
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: 79459efec17a4d00a321bdcc27bbc385, type: 2}
@@ -1060,7 +1060,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 40}
-  m_SizeDelta: {x: 40, y: 25}
+  m_SizeDelta: {x: 45, y: 25}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &163605474
 MonoBehaviour:
@@ -1082,7 +1082,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Ktor\xFD graf dosahuje vy\u0161\u0161iu hodnotu?"
+  m_text: "Kter\xFD graf se \u0161ipkou dosahuje vy\u0161\u0161\xED hodnoty?"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: 79459efec17a4d00a321bdcc27bbc385, type: 2}
@@ -1685,6 +1685,7 @@ GameObject:
   - component: {fileID: 339472127}
   - component: {fileID: 339472129}
   - component: {fileID: 339472128}
+  - component: {fileID: 339472130}
   m_Layer: 5
   m_Name: Background_Distance_Panel
   m_TagString: Untagged
@@ -1724,7 +1725,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
   m_Material: {fileID: 0}
-  m_Color: {r: 0.6, g: 0.6, b: 0.6, a: 1}
+  m_Color: {r: 0.5283019, g: 0.5283019, b: 0.5283019, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1746,6 +1747,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 339472126}
   m_CullTransparentMesh: 1
+--- !u!114 &339472130
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 339472126}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0.99715084, g: 1, b: 0, a: 0.5}
+  m_EffectDistance: {x: 1, y: -1}
+  m_UseGraphicAlpha: 1
 --- !u!1 &378521593 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1744342746632577316, guid: f3c84a0f68432014180f4ad8a89be63b, type: 3}
@@ -3522,7 +3538,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: -541, y: 628.4}
+  m_AnchoredPosition: {x: -541, y: 629.8}
   m_SizeDelta: {x: 50, y: 300}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &593019332
@@ -4966,7 +4982,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Ktor\xFD graf sa nach\xE1dza bli\u017E\u0161ie?"
+  m_text: "Kter\xFD graf se \u0161ipkou se nach\xE1z\xED bl\xED\u017Ee?"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: 79459efec17a4d00a321bdcc27bbc385, type: 2}
@@ -6036,7 +6052,11 @@ MonoBehaviour:
   - 100
   percentageLineMaterial: {fileID: 2100000, guid: 81ae3585299567d4ba2a15514b1841bd, type: 2}
   percentageLineColor: {r: 1, g: 1, b: 1, a: 0.6}
-  percentageLineWidth: 0.0025
+  percentageLineWidth: 0.003
+  showMinorRings: 1
+  minorRingStep: 5
+  minorLineWidth: 0.0005
+  minorLineColor: {r: 1, g: 1, b: 1, a: 0.25}
   ringInwardOffset: 0.002
   showPercentageLabels: 1
   labelRepeatCount: 4
@@ -6093,35 +6113,42 @@ MonoBehaviour:
   proceedToSection3Prompt: {fileID: 8249820}
   sectionIntroCanvas: {fileID: 1641321}
   sectionIntroText: {fileID: 571341733}
-  tutorialIntroText: "Vitajte v tutori\xE1li, kde si vysk\xFA\u0161ate ovl\xE1danie
-    a jednotliv\xE9 zadania, ktor\xE9 sa v \u010Fal\u0161\xEDch sekci\xE1ch bud\xFA
-    testova\u0165.\n\n\n\n\n\n\nStla\u010Dte A na PRAVOM ovl\xE1da\u010Di pre pokra\u010Dovanie"
-  section1IntroText: "Sekcia 1 - Z\xE1klad\nTeraz za\u010D\xEDna testovanie so zadaniami,
-    ktor\xE9 boli aj v tutori\xE1li\nD\xE1ta zobrazuj\xFA:\nPo\u010Det obyvate\u013Eov
-    v katastr\xE1lnych \xFAzemiach\n100 % = \xFAzemie s najvy\u0161\u0161\xEDm po\u010Dtom
-    obyvate\u013Eov\n\n\n\nStla\u010Dte A na PRAVOM ovl\xE1da\u010Di pre pokra\u010Dovanie"
-  section2IntroText: "Sekcia 2 - Vizu\xE1lna pom\xF4cka\nV tejto sekcii sa zmenil
-    vizu\xE1l ale zadania s\xFA rovnak\xE9\nD\xE1ta zobrazuj\xFA:\nObsaden\xE9 pracovn\xE9
-    miesta v katastr\xE1lnych \xFAzemiach.\n100 % = \xFAzemie s najvy\u0161\u0161\xEDm
-    po\u010Dtom miest.\n\n\nStla\u010Dte A na PRAVOM ovl\xE1da\u010Di pre pokra\u010Dovanie"
-  section3IntroText: "Sekcia 3 - \u0160k\xE1lovanie\nV tejto sekcii je teraz dostupn\xE1
-    mo\u017Enos\u0165 \u0161k\xE1lova\u0165 grafy, samotn\xE9 zadania s\xFA v\u0161ak
-    rovnak\xE9\nD\xE1ta zobrazuj\xFA:\nPo\u010Det vysoko\u0161kolsky vzdelan\xFDch
-    \u013Eud\xED v katastraln\xFDch \xFAzemiach\n100 % = \xFAzemie s najvy\u0161\u0161\xEDm
-    po\u010Dtom vysoko\u0161kolsky vzdelan\xFDch \u013Eud\xED\n\nStla\u010Dte A na
-    PRAVOM ovl\xE1da\u010Di pre pokra\u010Dovanie"
-  tutorialTask1Text: "Zadanie 1 - Odhad hodnoty grafu\nPosu\u0148te PRAV\xDD joystick
-    NAHOR alebo NADOL aby sa zmenila odhadovan\xE1 percentu\xE1lna hodnota. Na potvrdenie
-    v\xFDberu je potrebn\xE9 stla\u010Di\u0165 A.\n\n\n\n\n\nStla\u010Dte A na PRAVOM
-    ovl\xE1da\u010Di pre pokra\u010Dovanie"
-  tutorialTask2Text: "Zadanie 2 - Porovnanie hodn\xF4t 2 grafov\nPosu\u0148te PRAV\xDD
-    joystick DOPRAVA alebo DO\u013DAVA pre v\xFDber grafu, ktor\xFD m\xE1 z dvojice
-    vy\u0161\u0161iu hodnotu. Na potvrdenie v\xFDberu je potrebn\xE9 stla\u010Di\u0165
-    A.\n\n\n\n\n\nStla\u010Dte A na PRAVOM ovl\xE1da\u010Di pre pokra\u010Dovanie"
-  tutorialTask3Text: "Zadanie 3 - Porovnanie vzdialenost\xED 2 grafov\nPosu\u0148te
-    PRAV\xDD joystick DOPRAVA alebo DO\u013DAVA pre v\xFDber grafu, ktor\xFD je z
-    dvojice bli\u017E\u0161ie k v\xE1m. Na potvrdenie v\xFDberu je potrebn\xE9 stla\u010Di\u0165
-    A.\n\n\n\n\n\nStla\u010Dte A na PRAVOM ovl\xE1da\u010Di pre pokra\u010Dovanie"
+  tutorialIntroText: "V\xEDtejte v tutori\xE1lu, kde si vyzkou\u0161\xEDte ovl\xE1d\xE1n\xED
+    a jednotliv\xE1 zad\xE1n\xED, kter\xE1 se v dal\u0161\xEDch sekc\xEDch budou
+    testovat.\r\n\r\n\r\n\r\n\r\n\r\n\r\nStiskn\u011Bte A na PRAV\xC9M ovlada\u010Di
+    pro pokra\u010Dov\xE1n\xED"
+  section1IntroText: "Sekce 1 - Z\xE1klad\r\nNyn\xED za\u010D\xEDn\xE1 testov\xE1n\xED
+    se zad\xE1n\xEDmi, kter\xE1 byla i v tutori\xE1lu\r\nData zobrazuj\xED:\r\nPo\u010Det
+    obyvatel v katastr\xE1ln\xEDch \xFAzem\xEDch, kde 100 % znamen\xE1 \xFAzem\xED
+    s nejvy\u0161\u0161\xEDm po\u010Dtem obyvatel\r\n\r\n\r\n\r\nStiskn\u011Bte A
+    na PRAV\xC9M ovlada\u010Di pro pokra\u010Dov\xE1n\xED"
+  section2IntroText: "Sekce 2 - Vizu\xE1ln\xED pom\u016Fcka\r\nV t\xE9to sekci se
+    zm\u011Bnil vizu\xE1l ale zad\xE1n\xED jsou stejn\xE1\r\nData zobrazuj\xED:\nPo\u010Det
+    lid\xED v penzijn\xEDm v\u011Bku v katastr\xE1ln\xEDch \xFAzem\xEDch, kde 100%
+    znamen\xE1 \xFAzem\xED s nejvy\u0161\u0161\xEDm po\u010Dtem d\u016Fchodc\u016F\r\n\r\n\r\n\r\nStiskn\u011Bte
+    A na PRAV\xC9M ovlada\u010Di pro pokra\u010Dov\xE1n\xED"
+  section3IntroText: "Sekce 3 - \u0160k\xE1lov\xE1n\xED\r\nV t\xE9to sekci je nyn\xED
+    dostupn\xE1 mo\u017Enost \u0161k\xE1lovat grafy, samotn\xE1 zad\xE1n\xED jsou
+    v\u0161ak stejn\xE1\r\nData zobrazuj\xED:\r\nPo\u010Det vysoko\u0161kolsky vzd\u011Blan\xFDch
+    lid\xED v katastraln\xEDch \xFAzem\xEDch, kde 100 % znamen\xE1 \xFAzem\xED s
+    nejvy\u0161\u0161\xEDm po\u010Dtem vysoko\u0161kolsky vzd\u011Blan\xFDch lid\xED\r\n\r\nStiskn\u011Bte
+    A na PRAV\xC9M ovlada\u010Di pro pokra\u010Dov\xE1n\xED"
+  studyFinishedText: "Testov\xE1n\xED je ukon\u010Deno.\r\nD\u011Bkujeme za va\u0161i
+    \xFA\u010Dast!\r\n\r\nM\u016F\u017Eete si sundat VR br\xFDle."
+  tutorialTask1Text: "Zad\xE1n\xED 1 - Odhad hodnoty grafu\r\nPosu\u0148te PRAV\xDD
+    joystick NAHORU nebo DOL\u016E aby se zm\u011Bnila odhadovan\xE1 procentu\xE1ln\xED
+    hodnota. Pro potvrzen\xED v\xFDb\u011Bru je t\u0159eba stisknout A.\r\n\r\n\r\n\r\n\r\n\r\nStiskn\u011Bte
+    A na PRAV\xC9M ovlada\u010Di pro pokra\u010Dov\xE1n\xED"
+  tutorialTask2Text: "Zad\xE1n\xED 2 - Porovn\xE1n\xED hodnot 2 graf\u016F\r\nPosu\u0148te
+    PRAV\xDD joystick DOPRAVA nebo DOLEVA pro v\xFDb\u011Br grafu, kter\xFD m\xE1
+    z dvojice vy\u0161\u0161\xED hodnotu. Pro potvrzen\xED v\xFDb\u011Bru je t\u0159eba
+    stisknout A.\r\n\r\n\r\n\r\n\r\n\r\nStiskn\u011Bte A na PRAV\xC9M ovlada\u010Di
+    pro pokra\u010Dov\xE1n\xED"
+  tutorialTask3Text: "Zad\xE1n\xED 3 - Porovn\xE1n\xED vzd\xE1lenost\xED 2 graf\u016F\r\nPosu\u0148te
+    PRAV\xDD joystick DOPRAVA nebo DOLEVA pro v\xFDb\u011Br grafu, kter\xFD je z
+    dvojice bl\xED\u017Ee k v\xE1m. Pro potvrzen\xED v\xFDb\u011Bru je t\u0159eba
+    stisknout A.\r\n\r\n\r\n\r\n\r\n\r\nStiskn\u011Bte A na PRAV\xC9M ovlada\u010Di
+    pro pokra\u010Dov\xE1n\xED"
   leftConfirmButton: {fileID: 0}
   rightConfirmButton: {fileID: 5134244229257931194, guid: c348712bda248c246b8c49b3db54643f, type: 3}
   barManager: {fileID: 1531610837}
@@ -6234,8 +6261,8 @@ MonoBehaviour:
   arrowHeightOffset: 950
   tutorialDistricts:
   - Mesto_Brno
-  - Veveri
   - Bosonohy
+  - Veveri
   section1Districts:
   - Kralovo_pole
   - Pisarky
@@ -9411,7 +9438,7 @@ MonoBehaviour:
   csvFile: {fileID: 4900000, guid: e4b6fb04072e03245ab0161cdec3e3f0, type: 3}
   grafy: {fileID: 919132149155446097, guid: f3c84a0f68432014180f4ad8a89be63b, type: 3}
   dataset1Column: 9
-  dataset2Column: 14
+  dataset2Column: 16
   dataset3Column: 13
   isDataset1Percentage: 1
   isDataset2Percentage: 1
@@ -11661,10 +11688,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Mini-tutori\xE1l\n\nStla\u010Den\xEDm X na \u013DAVOM ovl\xE1da\u010Di
-    sa spr\xEDstupn\xED mo\u017Enos\u0165 \u0161k\xE1lova\u0165 grafy. Pos\xFAvan\xEDm
-    joysticku NAHOR alebo NADOL sa zmen\xED v\xFD\u0161ka v\u0161etk\xFDch grafov.
-    Op\xE4tovn\xFDm stla\u010Den\xEDm X sa vypne \u0161k\xE1lovanie.\n\n"
+  m_text: "Mini-tutori\xE1l\n\nStisknut\xEDm X na LEV\xC9M ovlada\u010Di se zp\u0159\xEDstupn\xED
+    mo\u017Enost \u0161k\xE1lovat grafy. Posouv\xE1n\xEDm joysticku NAHORU nebo DOL\u016E
+    se zm\u011Bn\xED v\xFD\u0161ka v\u0161ech graf\u016F. Op\u011Btovn\xFDm stisknut\xEDm
+    X se vypne \u0161k\xE1lov\xE1n\xED.\n\n"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: 79459efec17a4d00a321bdcc27bbc385, type: 2}
@@ -11782,7 +11809,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Ak\xFA m\xE1 hodnotu vybran\xFD graf? (od 0 do 100 %)"
+  m_text: "Jakou m\xE1 hodnotu graf se \u0161ipkou? (od 0 do 100 %)"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: 79459efec17a4d00a321bdcc27bbc385, type: 2}
@@ -11880,7 +11907,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 40}
-  m_SizeDelta: {x: 40, y: 25}
+  m_SizeDelta: {x: 42, y: 25}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &2126209437 stripped
 GameObject:
