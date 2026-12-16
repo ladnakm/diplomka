@@ -185,6 +185,7 @@ public class VRBarScaleMode : MonoBehaviour
             Material mat = rend.material;
             if (enable)
             {
+                mat.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeEmissive;
                 mat.EnableKeyword("_EMISSION");
                 mat.SetColor("_EmissionColor", haloColor * haloIntensity);
             }
